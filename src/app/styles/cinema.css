@@ -1,0 +1,1093 @@
+/* ================================================================== */
+/* Cinema Layer — Aurora Atmosphere, Counter Preloader, Route Loader, */
+/* Telemetry Marquee & Interactive Showcase Index                     */
+/* Strictly uses existing tokens.css palette — zero color changes.    */
+/* ================================================================== */
+
+/* ------------------------------------------------------------------ */
+/* 1. Topographic Flow Contours Background (Option 1 — Zero Fog)      */
+/* ------------------------------------------------------------------ */
+
+.topo-atmo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  background: transparent;
+}
+
+/* Tight, clean rim light tucked strictly behind the right-side Portrait card */
+.topo-rim-glow {
+  position: absolute;
+  top: 50%;
+  right: clamp(2%, 8vw, 10%);
+  width: clamp(22rem, 36vw, 34rem);
+  height: clamp(22rem, 36vw, 34rem);
+  transform: translateY(-50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--accent) 16%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 5%, transparent) 42%,
+    transparent 72%
+  );
+  pointer-events: none;
+}
+
+.topo-atmo--mobile .topo-rim-glow {
+  top: auto;
+  right: 50%;
+  bottom: 4%;
+  width: 24rem;
+  height: 24rem;
+  transform: translateX(50%);
+}
+
+html.light .topo-rim-glow {
+  background: radial-gradient(
+    circle at center,
+    color-mix(in srgb, var(--accent) 10%, transparent) 0%,
+    transparent 68%
+  );
+}
+
+/* Masked SVG contour plane — softens behind left headline, crisp around right card */
+.topo-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  mask-image: radial-gradient(
+    88% 82% at 68% 48%,
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 48%,
+    rgba(0, 0, 0, 0.14) 84%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    88% 82% at 68% 48%,
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 48%,
+    rgba(0, 0, 0, 0.14) 84%,
+    transparent 100%
+  );
+}
+
+.topo-atmo--mobile .topo-svg {
+  mask-image: radial-gradient(
+    110% 85% at 50% 62%,
+    #000 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    110% 85% at 50% 62%,
+    #000 0%,
+    rgba(0, 0, 0, 0.55) 55%,
+    transparent 100%
+  );
+}
+
+.topo-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 10%, transparent);
+  stroke-width: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+
+.topo-line--dim {
+  stroke: color-mix(in srgb, var(--ink) 6%, transparent);
+  stroke-width: 0.8;
+}
+
+.topo-line--accent {
+  stroke: color-mix(in srgb, var(--accent) 26%, transparent);
+  stroke-width: 1;
+}
+
+.topo-ring {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 16%, var(--line));
+  stroke-width: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+
+html.light .topo-line {
+  stroke: color-mix(in srgb, var(--ink) 9%, transparent);
+}
+
+html.light .topo-line--dim {
+  stroke: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+html.light .topo-line--accent {
+  stroke: color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+/* Delicate traveling copper signal pulses */
+.topo-pulse {
+  fill: none;
+  stroke: var(--accent-bright);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 12 88;
+  opacity: 0.78;
+}
+
+.topo-pulse--a {
+  animation: topo-trace 9.5s linear infinite;
+}
+
+.topo-pulse--b {
+  animation: topo-trace 12s linear infinite reverse;
+  animation-delay: -3.5s;
+}
+
+.topo-pulse--ring {
+  stroke-dasharray: 18 82;
+  opacity: 0.55;
+  animation: topo-trace 14s linear infinite;
+}
+
+html.light .topo-pulse {
+  stroke: var(--accent);
+  opacity: 0.65;
+}
+
+/* Whisper-slow GPU-only drift on contour groups */
+.topo-group {
+  will-change: transform;
+}
+
+.topo-group--primary {
+  animation: topo-drift-a 18s var(--ease-in-out) infinite alternate;
+}
+
+.topo-group--secondary {
+  animation: topo-drift-b 24s var(--ease-in-out) infinite alternate;
+}
+
+.topo-group--rings {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: topo-breathe 16s var(--ease-in-out) infinite alternate;
+}
+
+/* Ultra-fine static film grain (zero CPU overhead) */
+.topo-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.026;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+html.light .topo-grain {
+  opacity: 0.018;
+}
+
+.topo-horizon {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--accent) 28%, var(--line)) 50%,
+    transparent 100%
+  );
+  opacity: 0.72;
+}
+
+@keyframes topo-trace {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes topo-drift-a {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-18px, 10px, 0);
+  }
+}
+
+@keyframes topo-drift-b {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(14px, -12px, 0);
+  }
+}
+
+@keyframes topo-breathe {
+  from {
+    transform: scale(0.985) rotate(-0.8deg);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(1.02) rotate(0.8deg);
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Zero-Loader Hero Contour Settle (Option A)                      */
+/*    Docks are driven solely by Motion — zero CSS transform fights.  */
+/* ------------------------------------------------------------------ */
+
+.topo-svg {
+  animation: cinema-contour-in 760ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.topo-rim-glow {
+  animation: cinema-glow-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 60ms backwards;
+}
+
+@keyframes cinema-contour-in {
+  from {
+    opacity: 0;
+    transform: scale(1.032);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cinema-glow-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+
+
+
+/* ------------------------------------------------------------------ */
+/* 5. Rebuilt Project Archive Showcase Index (replaces flat row list) */
+/* ------------------------------------------------------------------ */
+
+.cinema-index-list {
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+  border-top: 1px solid var(--line);
+}
+
+.cinema-index-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem clamp(1rem, 2.8vw, 2.4rem);
+  padding: clamp(1.35rem, 2.6vw, 2rem) clamp(0.6rem, 1.5vw, 1.15rem);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+}
+
+.cinema-index-list.has-active .cinema-index-row:not(.is-active) {
+  opacity: 0.38;
+}
+
+.cinema-index-spot {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--row-spot-x, 30%) 50%,
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 220ms var(--ease-out);
+  pointer-events: none;
+}
+
+.cinema-index-row.is-active .cinema-index-spot {
+  opacity: 1;
+}
+
+.cinema-index-rule {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.cinema-index-row.is-active .cinema-index-rule {
+  transform: scaleX(1);
+}
+
+.cinema-index-num {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: var(--text-micro, 0.75rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  background: transparent;
+  transition:
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    color 220ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+.cinema-index-row.is-active .cinema-index-num {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  transform: scale(1.06);
+}
+
+.cinema-index-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinema-index-row.is-active .cinema-index-body {
+  transform: translate3d(10px, 0, 0);
+}
+
+.cinema-index-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.9rem;
+}
+
+.cinema-index-name {
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+
+.cinema-index-meta {
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--text-caption, 0.78125rem);
+  font-weight: 500;
+  color: var(--faint);
+}
+
+.cinema-index-summary {
+  max-width: 58ch;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.cinema-index-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.2rem;
+}
+
+.cinema-index-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.56rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  transition: border-color 200ms var(--ease-out);
+}
+
+.cinema-index-row.is-active .cinema-index-chip {
+  border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+}
+
+.cinema-index-arrow {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  transition:
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    color 220ms var(--ease-out),
+    transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cinema-index-row.is-active .cinema-index-arrow {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+  color: var(--accent);
+  transform: translate3d(3px, -3px, 0) rotate(45deg);
+}
+
+.cinema-index-row:active {
+  transform: scale(0.992);
+  transition-duration: 95ms;
+}
+
+/* Side-by-side non-overlapping Archive Layout & Sticky Visual Stage */
+.cinema-archive-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(22rem, 26.5rem);
+  gap: clamp(1.75rem, 3.5vw, 3.25rem);
+  align-items: start;
+  margin-top: clamp(2rem, 4vw, 3.25rem);
+}
+
+.cinema-archive-layout .cinema-index-list {
+  margin-top: 0;
+}
+
+.cinema-index-row.is-previewed:not(.is-active) .cinema-index-num {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+
+.cinema-stage-panel {
+  position: sticky;
+  top: clamp(4.75rem, 10vh, 6.25rem);
+}
+
+.cinema-stage-card {
+  padding: 1.05rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--line-strong));
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--surface) 92%, var(--canvas) 8%);
+  box-shadow: 0 28px 64px -26px rgba(0, 0, 0, 0.58);
+}
+
+.cinema-stage-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.cinema-stage-index {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cinema-stage-canvas {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--canvas);
+  overflow: hidden;
+  padding: 0.45rem;
+}
+
+.cinema-stage-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 0.9rem;
+}
+
+.cinema-stage-title {
+  margin: 0;
+  font-family: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.cinema-stage-tagline {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.cinema-stage-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.cinema-stage-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.cinema-stage-stat-val {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.cinema-stage-stat-lbl {
+  font-size: 0.72rem;
+  line-height: 1.3;
+  color: var(--faint);
+}
+
+.cinema-stage-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  padding: 0.58rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  text-decoration: none;
+  transition:
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.cinema-stage-cta:hover {
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  border-color: var(--accent);
+  transform: translate3d(0, -1px, 0);
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Unique Per-Project Visual Scenes (GPU-only SVG animations)      */
+/* ------------------------------------------------------------------ */
+
+.pvs-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pvs-label {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  fill: var(--faint);
+}
+
+.pvs-label-accent {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  fill: var(--accent-bright);
+}
+
+.pvs-mono-sm {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 9px;
+  fill: var(--muted);
+}
+
+.pvs-mono-xs {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: 8px;
+  fill: var(--faint);
+}
+
+.pvs-line-dim {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.1;
+}
+
+.pvs-line-dim-circle {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.pvs-dashed-frame {
+  fill: color-mix(in srgb, var(--surface) 45%, transparent);
+  stroke: var(--line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+.pvs-lane {
+  fill: color-mix(in srgb, var(--surface) 60%, transparent);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.pvs-core,
+.pvs-core-rect {
+  fill: color-mix(in srgb, var(--surface) 94%, var(--canvas) 6%);
+  stroke: var(--accent);
+  stroke-width: 1.3;
+}
+
+.pvs-pill-rect {
+  fill: var(--surface);
+  stroke: var(--line-strong);
+  stroke-width: 0.9;
+}
+
+.pvs-node {
+  fill: var(--surface);
+  stroke: var(--muted);
+  stroke-width: 1.1;
+}
+
+.pvs-dot-accent {
+  fill: var(--accent-bright);
+}
+
+.pvs-packet {
+  fill: none;
+  stroke: var(--accent-bright);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 18 82;
+  animation: pvs-flow var(--pvs-dur, 2.4s) linear infinite;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-packet-soft {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 22 78;
+  opacity: 0.85;
+  animation: pvs-flow var(--pvs-dur, 3s) linear infinite;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-ring-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pvs-pulse-ring var(--pvs-dur, 2.8s) var(--ease-out) infinite;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-decay-slot {
+  fill: var(--accent);
+  opacity: 0.25;
+  animation: pvs-decay var(--pvs-dur, 3.2s) var(--ease-in-out) infinite;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-stage-box {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1;
+  animation: pvs-blink var(--pvs-dur, 2.4s) var(--ease-in-out) infinite;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-seal-dash {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 7;
+}
+
+.pvs-seal-arc {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 56 210;
+}
+
+.pvs-spin-slow {
+  animation: pvs-spin 14s linear infinite;
+}
+
+.pvs-spin-rev {
+  animation: pvs-spin-rev 18s linear infinite;
+}
+
+.pvs-check-draw {
+  fill: none;
+  stroke: var(--accent-bright);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  animation: pvs-check 3s var(--ease-out) infinite;
+}
+
+.pvs-hash-block {
+  fill: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  stroke: var(--accent);
+  stroke-width: 0.9;
+  animation: pvs-blink var(--pvs-dur, 2.8s) var(--ease-in-out) infinite;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-orbit-arc {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-dasharray: 84 268;
+  stroke-linecap: round;
+}
+
+.pvs-eq-bar {
+  fill: var(--accent);
+  opacity: 0.78;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  animation: pvs-eq var(--pvs-dur, 2s) var(--ease-in-out) infinite alternate;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-threshold {
+  stroke: var(--accent-bright);
+  stroke-width: 0.9;
+  stroke-dasharray: 3 4;
+  opacity: 0.7;
+}
+
+.pvs-waterfall-bar {
+  fill: color-mix(in srgb, var(--accent) 24%, var(--surface));
+  stroke: var(--accent);
+  stroke-width: 0.85;
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: pvs-shrink var(--pvs-dur, 2.2s) var(--ease-in-out) infinite alternate;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-wave-path {
+  fill: none;
+  stroke: var(--accent-bright);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  animation: pvs-wave 3.4s var(--ease-in-out) infinite;
+}
+
+.pvs-chain-card {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.1;
+  animation: pvs-blink var(--pvs-dur, 3s) var(--ease-in-out) infinite;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-scanline {
+  fill: var(--accent-bright);
+  opacity: 0.5;
+  animation: pvs-scan-x 3.2s var(--ease-in-out) infinite;
+}
+
+.pvs-ripple {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pvs-ripple var(--pvs-dur, 2.6s) var(--ease-out) infinite;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-hop-node {
+  fill: var(--surface);
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  animation: pvs-hop var(--pvs-dur, 2.6s) var(--ease-out) infinite;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-doc-line {
+  fill: var(--line-strong);
+  animation: pvs-doc-pulse var(--pvs-dur, 2.4s) var(--ease-in-out) infinite;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-tamil-glyph {
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  fill: var(--ink);
+  animation: pvs-blink var(--pvs-dur, 2.6s) var(--ease-in-out) infinite;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-braille-on {
+  fill: var(--accent-bright);
+  animation: pvs-braille var(--pvs-dur, 2.4s) var(--ease-in-out) infinite;
+  animation-delay: var(--pvs-delay, 0s);
+}
+
+.pvs-braille-off {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 0.9;
+}
+
+@keyframes pvs-flow {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pvs-pulse-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
+}
+
+@keyframes pvs-decay {
+  0%, 100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.16;
+  }
+}
+
+@keyframes pvs-blink {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes pvs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pvs-spin-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes pvs-check {
+  0%, 15% {
+    stroke-dashoffset: 100;
+    opacity: 0.3;
+  }
+  45%, 88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.3;
+  }
+}
+
+@keyframes pvs-eq {
+  0% {
+    transform: scaleY(0.45);
+  }
+  100% {
+    transform: scaleY(1.02);
+  }
+}
+
+@keyframes pvs-shrink {
+  0% {
+    transform: scaleX(0.42);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes pvs-wave {
+  0% {
+    stroke-dashoffset: 100;
+    opacity: 0.4;
+  }
+  45%, 90% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0.4;
+  }
+}
+
+@keyframes pvs-scan-x {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15%, 85% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(392px);
+    opacity: 0;
+  }
+}
+
+@keyframes pvs-ripple {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.88;
+  }
+  100% {
+    transform: scale(4.2);
+    opacity: 0;
+  }
+}
+
+@keyframes pvs-hop {
+  0%, 100% {
+    fill: var(--surface);
+    stroke-opacity: 0.45;
+  }
+  30%, 55% {
+    fill: color-mix(in srgb, var(--accent) 42%, var(--surface));
+    stroke-opacity: 1;
+  }
+}
+
+@keyframes pvs-doc-pulse {
+  0%, 100% {
+    fill: var(--line-strong);
+  }
+  50% {
+    fill: var(--accent);
+  }
+}
+
+@keyframes pvs-braille {
+  0%, 100% {
+    opacity: 0.38;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@media (max-width: 1023px) {
+  .cinema-archive-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cinema-stage-panel {
+    position: static;
+    order: -1;
+  }
+}
+
+@media (max-width: 720px) {
+  .cinema-index-row {
+    grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+    padding-inline: 0.25rem;
+  }
+
+  .cinema-index-num {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .topo-svg,
+  .topo-rim-glow,
+  .topo-group--primary,
+  .topo-group--secondary,
+  .topo-group--rings,
+  .topo-pulse--a,
+  .topo-pulse--b,
+  .topo-pulse--ring,
+  .pvs-packet,
+  .pvs-packet-soft,
+  .pvs-ring-pulse,
+  .pvs-decay-slot,
+  .pvs-stage-box,
+  .pvs-spin-slow,
+  .pvs-spin-rev,
+  .pvs-check-draw,
+  .pvs-hash-block,
+  .pvs-eq-bar,
+  .pvs-waterfall-bar,
+  .pvs-wave-path,
+  .pvs-chain-card,
+  .pvs-scanline,
+  .pvs-ripple,
+  .pvs-hop-node,
+  .pvs-doc-line,
+  .pvs-tamil-glyph,
+  .pvs-braille-on {
+    animation: none !important;
+  }
+
+  .cinema-index-row.is-active .cinema-index-body,
+  .cinema-index-row.is-active .cinema-index-arrow {
+    transform: none !important;
+  }
+}

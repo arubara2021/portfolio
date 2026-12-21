@@ -1,0 +1,200 @@
+:root {
+  --canvas: #08080a;
+  --surface: #0d0d10;
+  --raised: #141417;
+  --ink: #f2efea;
+  --muted: #b5b0a8;
+  --faint: #9a948c;
+  --line: rgba(242, 239, 234, 0.1);
+  --line-strong: rgba(242, 239, 234, 0.24);
+  --accent: #d39a6a;
+  --accent-bright: #e7b58a;
+  --accent-contrast: #17120d;
+  --accent-wash: rgba(211, 154, 106, 0.09);
+  --signal: var(--accent);
+  --signal-bright: var(--accent-bright);
+  --focus: #e7b58a;
+  --code-surface: #0b0b0e;
+
+  /* Surface depth & elevation tokens */
+  --surface-border-top: rgba(255, 252, 246, 0.09);
+  --shadow-card: 0 12px 30px -16px rgba(0, 0, 0, 0.72),
+    0 2px 6px -2px rgba(0, 0, 0, 0.44);
+  --shadow-card-hover: 0 22px 46px -14px rgba(0, 0, 0, 0.84),
+    0 6px 14px -4px rgba(0, 0, 0, 0.56);
+  --shadow-button: 0 1px 2px rgba(0, 0, 0, 0.36);
+
+  /* Shared theme-aware Apple Liquid Glass tokens (dark: clear smoked crystal + copper caustic) */
+  --glass-bg: rgba(18, 18, 22, 0.34);
+  --glass-bg-strong: rgba(16, 16, 20, 0.44);
+  --glass-header: rgba(10, 10, 12, 0.52);
+  --glass-border: rgba(255, 250, 244, 0.18);
+  --glass-border-strong: rgba(255, 250, 244, 0.28);
+  --glass-rim: inset 0 1px 0.8px rgba(255, 253, 248, 0.6),
+    inset 0 -1.5px 2px rgba(255, 244, 230, 0.22),
+    inset 0 6px 14px -8px rgba(255, 250, 242, 0.22),
+    inset 0 -8px 16px -8px rgba(211, 154, 106, 0.2),
+    inset 1.5px 0 3px rgba(255, 250, 242, 0.16),
+    inset -1.5px 0 3px rgba(255, 250, 242, 0.16);
+  --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.68),
+    0 4px 12px -4px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(255, 250, 242, 0.14);
+  --glass-blur: blur(16px) saturate(200%) brightness(1.06) contrast(1.04);
+  --glass-active-bg: radial-gradient(
+      120% 100% at 50% 0%,
+      rgba(255, 252, 246, 0.2) 0%,
+      rgba(255, 248, 240, 0.04) 55%,
+      rgba(211, 154, 106, 0.18) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 250, 244, 0.12) 0%,
+      rgba(255, 248, 240, 0.02) 48%,
+      rgba(211, 154, 106, 0.14) 100%
+    );
+  --glass-active-border: rgba(242, 206, 172, 0.52);
+  --glass-active-rim: inset 0 1.5px 0.8px rgba(255, 253, 248, 0.72),
+    inset 0 -1.5px 2px rgba(211, 154, 106, 0.34),
+    inset 0 0 0 1px rgba(255, 250, 242, 0.12),
+    inset 1.5px 0 3px rgba(255, 250, 242, 0.22),
+    inset -1.5px 0 3px rgba(255, 250, 242, 0.22),
+    0 5px 16px -4px rgba(0, 0, 0, 0.48),
+    0 0 12px -4px rgba(211, 154, 106, 0.24);
+
+  --header-h: 4.25rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --measure: 62ch;
+
+  /* Small-text & label typography scale (>= 12px readable floor) */
+  --text-label: 0.8125rem;
+  --text-caption: 0.78125rem;
+  --text-micro: 0.75rem;
+
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 240ms;
+  --dur-slow: 560ms;
+
+  /* Matte tactile control material (flat surface, hairline edge, contact shadow) */
+  --matte-bg: color-mix(in srgb, var(--raised) 80%, var(--surface) 20%);
+  --matte-bg-hover: color-mix(in srgb, var(--raised) 72%, var(--ink) 6%);
+  --matte-border: color-mix(in srgb, var(--line-strong) 82%, transparent);
+  --matte-border-strong: color-mix(in srgb, var(--ink) 34%, var(--line-strong));
+  --matte-highlight: rgba(255, 252, 246, 0.075);
+  --matte-edge-shadow: 0 1px 1px rgba(0, 0, 0, 0.38),
+    0 4px 10px -6px rgba(0, 0, 0, 0.5);
+  --matte-edge-shadow-hover: 0 2px 3px rgba(0, 0, 0, 0.34),
+    0 10px 22px -12px rgba(0, 0, 0, 0.62);
+  --matte-press-shadow: 0 1px 1px rgba(0, 0, 0, 0.32);
+  --matte-invert-icon: color-mix(in srgb, var(--accent-contrast) 40%, var(--accent));
+  --press-ease: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --field-bg: color-mix(in srgb, var(--surface) 82%, var(--canvas) 18%);
+  --field-inset: rgba(0, 0, 0, 0.3);
+  color-scheme: dark;
+}
+
+.light {
+  --canvas: #faf9f7;
+  --surface: #f2f0eb;
+  --raised: #e9e6df;
+  --ink: #161513;
+  --muted: #4f4b45;
+  --faint: #5e5952;
+  --line: rgba(22, 21, 19, 0.12);
+  --line-strong: rgba(22, 21, 19, 0.26);
+  --accent: #a35d2c;
+  --accent-bright: #83461c;
+  --accent-contrast: #ffffff;
+  --accent-wash: rgba(163, 93, 44, 0.08);
+  --focus: #a35d2c;
+  --code-surface: #f4f2ed;
+
+  --surface-border-top: rgba(255, 255, 255, 0.88);
+  --shadow-card: 0 10px 26px -14px rgba(22, 21, 19, 0.14),
+    0 2px 6px -2px rgba(22, 21, 19, 0.07);
+  --shadow-card-hover: 0 20px 40px -14px rgba(22, 21, 19, 0.2),
+    0 6px 14px -4px rgba(22, 21, 19, 0.1);
+  --shadow-button: 0 1px 3px rgba(22, 21, 19, 0.08);
+
+  --glass-bg: rgba(255, 253, 250, 0.38);
+  --glass-bg-strong: rgba(255, 252, 248, 0.5);
+  --glass-header: rgba(250, 249, 247, 0.68);
+  --glass-border: rgba(22, 21, 19, 0.11);
+  --glass-border-strong: rgba(22, 21, 19, 0.18);
+  --glass-rim: inset 0 1.5px 1px rgba(255, 255, 255, 0.98),
+    inset 0 -3px 10px -4px rgba(163, 93, 44, 0.16),
+    inset 0 6px 14px -6px rgba(255, 255, 255, 0.85),
+    inset 1.5px 0 3px rgba(255, 255, 255, 0.82),
+    inset -1.5px 0 3px rgba(255, 255, 255, 0.82);
+  --glass-shadow: 0 18px 40px -12px rgba(22, 21, 19, 0.22),
+    0 4px 12px -3px rgba(22, 21, 19, 0.1),
+    0 0 0 1px rgba(22, 21, 19, 0.1);
+  --glass-blur: blur(16px) saturate(200%) brightness(1.02) contrast(1.03);
+  --glass-active-bg: radial-gradient(
+      120% 100% at 50% 0%,
+      rgba(255, 255, 255, 0.86) 0%,
+      rgba(255, 252, 248, 0.28) 55%,
+      rgba(163, 93, 44, 0.12) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.68) 0%,
+      rgba(255, 252, 248, 0.24) 52%,
+      rgba(163, 93, 44, 0.12) 100%
+    );
+  --glass-active-border: rgba(255, 255, 255, 0.96);
+  --glass-active-rim: inset 0 1.5px 0.8px rgba(255, 255, 255, 1),
+    inset 0 -2px 4px -1px rgba(163, 93, 44, 0.2),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.68),
+    inset 1.5px 0 3px rgba(255, 255, 255, 0.88),
+    inset -1.5px 0 3px rgba(255, 255, 255, 0.88),
+    0 4px 14px -4px rgba(22, 21, 19, 0.18),
+    0 0 0 0.5px rgba(22, 21, 19, 0.13);
+  --matte-bg: #f7f5f2;
+  --matte-bg-hover: #fffdfa;
+  --matte-border: rgba(22, 21, 19, 0.15);
+  --matte-border-strong: rgba(22, 21, 19, 0.32);
+  --matte-highlight: rgba(255, 255, 255, 0.94);
+  --matte-edge-shadow: 0 1px 1px rgba(22, 21, 19, 0.08),
+    0 4px 10px -6px rgba(22, 21, 19, 0.14);
+  --matte-edge-shadow-hover: 0 2px 3px rgba(22, 21, 19, 0.08),
+    0 10px 20px -12px rgba(22, 21, 19, 0.2);
+  --matte-press-shadow: 0 1px 1px rgba(22, 21, 19, 0.08);
+  --matte-invert-icon: color-mix(in srgb, var(--accent-contrast) 40%, var(--accent));
+  --field-bg: #f3f1ec;
+  --field-inset: rgba(22, 21, 19, 0.06);
+  color-scheme: light;
+}
+
+@media (max-width: 880px) {
+  :root {
+    --header-h: 3.75rem;
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui,
+    -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    Consolas, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-signal: var(--signal);
+}

@@ -1,0 +1,54 @@
+/* Legacy admin scope — keeps the admin desk on its original purple/sky
+   palette, background values, and Inter body face. Nothing outside
+   .admin-legacy sees these overrides. */
+
+.admin-legacy {
+  --canvas: #050507;
+  --surface: #0e0e13;
+  --raised: #15151c;
+  --ink: #ffffff;
+  --muted: #a3a3ad;
+  --faint: #777781;
+  --line: rgba(255, 255, 255, 0.11);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --accent: #8e0cd4;
+  --signal: #0284c7;
+  --signal-bright: #38bdf8;
+  --code-surface: #0a0a0f;
+  --focus: #38bdf8;
+  --header-h: 4.75rem;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+.light .admin-legacy {
+  --canvas: #ffffff;
+  --surface: #f6f7f9;
+  --raised: #eef0f2;
+  --ink: #09090b;
+  --muted: #52525b;
+  --faint: #71717a;
+  --line: rgba(9, 9, 11, 0.12);
+  --line-strong: rgba(9, 9, 11, 0.3);
+  --accent: #8e0cd4;
+  --signal: #0284c7;
+  --signal-bright: #0369a1;
+  --code-surface: #f5f5f7;
+  --focus: #0284c7;
+  color-scheme: light;
+}
+
+.admin-legacy .font-sans {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.admin-legacy ::selection {
+  background: var(--signal);
+  color: #ffffff;
+}
+
+.admin-legacy :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}

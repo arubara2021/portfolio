@@ -1,0 +1,11 @@
+﻿import { chromium } from "playwright-core";
+const browser = await chromium.launch({ executablePath: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", headless: true });
+const context = await browser.newContext({ viewport: { width: 320, height: 720 }, reducedMotion: "reduce" });
+const page = await context.newPage();
+const messages = [];
+page.on("console", m => { if (m.type() === "error" || m.type() === "warning") messages.push({ type: m.type(), text: m.text() }); });
+page.on("pageerror", e => messages.push({ type: "pageerror", text: String(e) }));
+await page.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+await page.waitForTimeout(1500);
+console.log(JSON.stringify(messages, null, 2).slice(0, 12000));
+await browser.close();

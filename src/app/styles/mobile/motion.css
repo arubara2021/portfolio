@@ -1,0 +1,653 @@
+/* ------------------------------------------------------------------ */
+/* Mobile Motion System: Touch-First Primitives & Compositor Physics  */
+/* ------------------------------------------------------------------ */
+
+/* 1. Tactile Touch Action Pill / Button */
+.m-btn-fill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  min-height: 2.75rem;
+  padding: 0 1.05rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--m-radius-sm);
+  background: var(--surface);
+  box-shadow:
+    inset 0 1px 0 var(--surface-border-top, rgba(255, 255, 255, 0.08)),
+    var(--shadow-button, 0 2px 6px -2px rgba(0, 0, 0, 0.16));
+  color: var(--ink);
+  font-family: var(--m-font-sans);
+  font-size: var(--m-ui);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  overflow: hidden;
+  touch-action: manipulation;
+  transition:
+    transform 120ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.m-btn-fill--primary {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--canvas);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    var(--shadow-button, 0 4px 12px -4px rgba(0, 0, 0, 0.28));
+}
+
+.m-btn-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0% 50%;
+  transition: transform 240ms var(--ease-out);
+}
+
+.m-btn-fill--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 48%,
+    transparent 76%
+  );
+  transform: translateX(-115%);
+  transition: transform 420ms var(--ease-out);
+}
+
+.m-btn-fill > * {
+  position: relative;
+  z-index: 1;
+}
+
+.m-btn-fill svg {
+  flex: none;
+  transition: transform 180ms var(--ease-out);
+}
+
+.m-btn-fill:active {
+  transform: scale(0.97);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.m-btn-fill:active::before {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .m-btn-fill:hover::before {
+    transform: scaleX(1);
+  }
+
+  .m-btn-fill--primary:hover::after {
+    transform: translateX(115%);
+  }
+
+  .m-btn-fill:hover {
+    transform: translateY(-1.5px);
+    color: var(--accent-contrast);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-card-hover, 0 8px 20px -10px rgba(0, 0, 0, 0.3));
+  }
+
+  .m-btn-fill:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+/* Tactile Action Link (clear touch affordance + arrow nudge) */
+.m-roll-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-family: var(--m-font-sans);
+  font-size: var(--m-ui);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition:
+    color 140ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.m-roll-window {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.3em;
+  overflow: hidden;
+  line-height: 1.3em;
+}
+
+.m-roll-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 220ms var(--ease-out);
+}
+
+.m-roll-track > span {
+  display: block;
+  height: 1.3em;
+  line-height: 1.3em;
+  white-space: nowrap;
+}
+
+.m-roll-link svg {
+  color: var(--accent);
+  transition: transform 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .m-roll-link:hover .m-roll-track {
+    transform: translateY(-50%);
+  }
+
+  .m-roll-link:hover {
+    color: var(--accent);
+  }
+
+  .m-roll-link:hover svg {
+    transform: translateX(2px);
+  }
+}
+
+.m-roll-link:active {
+  transform: scale(0.97);
+  color: var(--accent);
+}
+
+.m-roll-link:active .m-roll-track {
+  transform: translateY(-50%);
+}
+
+/* Fine-pointer hover polish (strictly gated off touch) */
+@media (hover: hover) and (pointer: fine) {
+  .m-pill-tab:hover {
+    color: var(--ink);
+  }
+
+  .m-pill-menu-btn:hover,
+  .m-command-pill .theme-toggle:hover {
+    color: var(--ink);
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+  }
+
+  .m-sheet-close:hover,
+  .m-sheet-social-chip:hover,
+  .m-copy-link:hover,
+  .m-loop-toggle:hover,
+  .m-scrubber-btn:not(:disabled):hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong));
+    background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  }
+
+  .m-sheet-social-chip:hover svg:last-child {
+    transform: translate(2px, -2px);
+    color: var(--accent);
+  }
+
+  .m-sheet-nav-link:hover,
+  .m-chip-btn:not(.is-active):hover,
+  .m-pipeline-node:not(.is-lit):hover,
+  .m-node-btn:not(.is-active):hover {
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+
+  .m-node-btn:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 var(--surface-border-top, rgba(255, 255, 255, 0.12)),
+      var(--shadow-card-hover, 0 8px 20px -10px rgba(0, 0, 0, 0.24));
+  }
+
+  .m-deck-arrow:not(:disabled):hover {
+    transform: translateY(-1px);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong));
+    background: var(--accent-wash);
+  }
+
+  .m-deck-card.is-active:hover {
+    border-color: var(--accent);
+  }
+
+  .m-scrubber-pip:hover .m-scrubber-pip-bar {
+    background: color-mix(in srgb, var(--accent) 65%, var(--line-strong));
+  }
+}
+
+/* 2. Keyframes: Loader, Skeleton Sweep, Spinner, Pipeline Packet */
+@keyframes m-loader-sweep {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(280%);
+  }
+}
+
+@keyframes m-skeleton-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes m-skel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes m-skel-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  78%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes m-skel-beam-run {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(315%);
+  }
+}
+
+@keyframes m-skel-beacon {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  75%,
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+@keyframes m-skel-eq {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes m-skel-scan {
+  0% {
+    transform: translateY(0%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes m-skel-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes m-skel-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes m-skel-node-pulse {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes m-skel-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes m-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.m-spinner-ring {
+  animation: m-spin 820ms linear infinite;
+}
+
+@keyframes m-packet-glide {
+  0% {
+    transform: translateX(-10%);
+    opacity: 0;
+  }
+  14% {
+    opacity: 0.36;
+  }
+  86% {
+    opacity: 0.36;
+  }
+  100% {
+    transform: translateX(430%);
+    opacity: 0;
+  }
+}
+
+/* 3. Native CSS Scroll-Driven Timelines (Compositor-Only, Off-Main-Thread) */
+@supports (animation-timeline: scroll()) {
+  .m-header-progress-fill[data-css-scroll="true"],
+  .m-landing-scroll-beam[data-css-scroll="true"] {
+    transform: scaleX(0);
+    animation: m-scroll-scale linear both;
+    animation-timeline: scroll(root block);
+  }
+
+  @keyframes m-scroll-scale {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* 4. Mobile Native View Transitions (isolated with m-* prefixes) */
+::view-transition-group(m-command-pill) {
+  animation: none;
+  z-index: 120;
+}
+
+::view-transition-old(m-command-pill) {
+  display: none;
+}
+
+::view-transition-new(m-command-pill) {
+  animation: none;
+}
+
+::view-transition-group(.m-text-morph) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(.m-text-morph) {
+  display: none;
+}
+
+::view-transition-new(.m-text-morph) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+
+::view-transition-group(.m-plate-morph) {
+  animation-duration: 320ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(.m-plate-morph) {
+  animation: 120ms var(--ease-out) both morph-old;
+}
+
+::view-transition-new(.m-plate-morph) {
+  animation: 190ms var(--ease-out) 30ms both morph-new;
+}
+
+::view-transition-old(.m-case-crossfade) {
+  animation: 130ms var(--ease-out) both page-fade reverse;
+}
+
+::view-transition-new(.m-case-crossfade) {
+  animation: 200ms var(--ease-out) 50ms both page-fade;
+}
+
+/* Mobile keeps the recede/lift grammar but with shorter, tighter beats */
+@media (max-width: 879px) {
+  ::view-transition-old(.page-out) {
+    --wt-recede-y: -8px;
+    --wt-recede-s: 0.99;
+    animation: 160ms var(--ease-out) both wt-recede;
+  }
+
+  ::view-transition-new(.page-in) {
+    --wt-lift-y: 16px;
+    --wt-lift-s: 0.994;
+    animation: 320ms var(--ease-out) 30ms both wt-lift;
+  }
+
+  ::view-transition-old(.page-to-left) {
+    --wt-recede-x: -14px;
+    --wt-recede-y: -6px;
+    --wt-recede-s: 0.992;
+    animation: 170ms var(--ease-out) both wt-recede;
+  }
+
+  ::view-transition-new(.page-from-right) {
+    --wt-lift-x: 22px;
+    --wt-lift-y: 14px;
+    --wt-lift-s: 0.994;
+    animation: 330ms var(--ease-out) 30ms both wt-lift;
+  }
+
+  ::view-transition-old(.page-to-right) {
+    --wt-recede-x: 14px;
+    --wt-recede-y: -6px;
+    --wt-recede-s: 0.992;
+    animation: 170ms var(--ease-out) both wt-recede;
+  }
+
+  ::view-transition-new(.page-from-left) {
+    --wt-lift-x: -22px;
+    --wt-lift-y: 14px;
+    --wt-lift-s: 0.994;
+    animation: 330ms var(--ease-out) 30ms both wt-lift;
+  }
+}
+
+/* Keep the glass command pill continuous across route changes. */
+::view-transition-group(m-command-pill) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(m-command-pill) {
+  display: none;
+}
+
+::view-transition-new(m-command-pill) {
+  animation: none;
+}
+
+/* Let circular theme-reveal wipe sweep cleanly over mobile glass pill too */
+html.theme-vt .m-command-pill-glass {
+  view-transition-name: none;
+}
+
+/* Mobile article beats settle as they scroll into the viewport. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .m-article-body > * {
+      animation: scene-settle-in 300ms var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+}
+
+/* 5. Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .m-top-loader-beam,
+  .m-skeleton-bar::after,
+  .m-skeleton-card,
+  .m-skel-beam-streak,
+  .m-skel-beacon-ring,
+  .m-skel-eq-bar,
+  .m-skel-bone::after,
+  .m-skel-scan,
+  .m-skel-stage-glow,
+  .m-skel-reticle-ring--outer,
+  .m-skel-node,
+  .m-skel-hud-meter-fill,
+  .m-spinner-ring,
+  .m-packet-runner,
+  .m-seed-pulse,
+  .m-deck-plate-sweep {
+    animation: none !important;
+  }
+
+  .m-skel-status,
+  .m-skel-card {
+    animation: m-skel-fade 180ms ease both !important;
+  }
+
+  .m-skeleton-bar::after,
+  .m-skel-bone::after,
+  .m-skel-scan,
+  .m-skel-beacon-ring,
+  .m-skel-beam-streak,
+  .m-packet-runner,
+  .m-deck-plate-sweep {
+    display: none;
+  }
+
+  .m-skel-hud-meter-fill {
+    width: 60%;
+  }
+
+  .m-skel-eq-bar {
+    transform: scaleY(0.6);
+  }
+
+  .m-skel-node {
+    opacity: 0.72;
+    transform: none;
+  }
+
+  .m-seed-pulse {
+    opacity: 1;
+  }
+
+  .m-btn-fill::before,
+  .m-btn-fill--primary::after,
+  .m-btn-fill svg,
+  .m-social-pill::before,
+  .m-social-pill svg:last-child,
+  .m-cinema-reseed svg,
+  .m-chip-link,
+  .m-chip-link::before,
+  .m-chip-link .m-chip-index,
+  .m-chip-link .m-chip-name,
+  .m-chip-arrow,
+  .m-chip-arrow svg,
+  .m-roll-track,
+  .m-roll-link svg,
+  .m-deck-track,
+  .m-deck-card,
+  .m-deck-dot-bar,
+  .m-archive-card,
+  .m-sibling-card,
+  .m-node-btn,
+  .m-chip-btn,
+  .m-pill-tab,
+  .m-scrubber-pip-bar {
+    transition: none !important;
+  }
+
+  .m-btn-fill--primary::after,
+  .m-social-pill::before {
+    display: none;
+  }
+
+  .m-btn-fill:active::before,
+  .m-roll-link:active .m-roll-track,
+  .m-chip-link:hover,
+  .m-chip-link:active,
+  .m-chip-link:hover .m-chip-arrow svg,
+  .m-chip-link:active .m-chip-arrow svg {
+    transform: none;
+  }
+
+  .m-deck-card:not(.is-active) {
+    opacity: 0.72;
+    transform: none;
+  }
+
+  .m-header-progress-fill[data-css-scroll="true"],
+  .m-landing-scroll-beam[data-css-scroll="true"] {
+    display: none;
+  }
+}
+
+/* Mobile route changes stay gentle opacity fades under reduced motion */
+@media (max-width: 879px) and (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation-duration: 140ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  ::view-transition-old(*) {
+    animation: 100ms ease both page-fade reverse !important;
+  }
+
+  ::view-transition-new(*) {
+    animation: 140ms ease both page-fade !important;
+  }
+}

@@ -1,0 +1,1069 @@
+/* ------------------------------------------------------------------ */
+/* Theme transition                                                    */
+/* ------------------------------------------------------------------ */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-vt .site-header {
+  view-transition-name: none;
+}
+
+html.theme-vt::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-vt::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-reveal 460ms var(--ease-out) both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--theme-x, 90%) var(--theme-y, 3rem));
+  }
+  to {
+    clip-path: circle(
+      var(--theme-r, 150vmax) at var(--theme-x, 90%) var(--theme-y, 3rem)
+    );
+  }
+}
+
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition:
+    background-color 380ms var(--ease-out),
+    border-color 380ms var(--ease-out),
+    color 380ms var(--ease-out),
+    fill 380ms var(--ease-out),
+    stroke 380ms var(--ease-out) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* Route view transitions                                              */
+/* ------------------------------------------------------------------ */
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(site-header),
+::view-transition-group(landing-dock) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(landing-dock) {
+  display: none;
+}
+
+::view-transition-new(site-header),
+::view-transition-new(landing-dock) {
+  animation: none;
+}
+
+/* Sliding tab rail in header */
+
+::view-transition-group(.tab-underline) {
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+::view-transition-old(.tab-underline),
+::view-transition-new(.tab-underline) {
+  animation: none;
+  height: 100%;
+}
+
+/* Shared project visual plates */
+
+::view-transition-group(.morph) {
+  animation-duration: 380ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+
+@keyframes via-blur {
+  30% {
+    filter: blur(2.5px);
+  }
+}
+
+::view-transition-old(.morph) {
+  animation: 150ms var(--ease-out) both morph-old;
+}
+
+::view-transition-new(.morph) {
+  animation: 220ms var(--ease-out) 60ms both morph-new;
+}
+
+/* Shared text titles (avoids raster scaling ghosting) */
+
+::view-transition-group(.text-morph) {
+  animation-duration: 360ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-old(.text-morph) {
+  display: none;
+}
+
+::view-transition-new(.text-morph) {
+  animation: none;
+  object-fit: none;
+  object-position: left top;
+}
+
+@keyframes morph-old {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes morph-new {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Page enter / exit — the outgoing page recedes and fades while the incoming
+   page lifts into place from behind a thin veil of canvas light. Header, dock
+   and pill live in their own groups and stay continuous across the cut.
+   Mobile timings live in `mobile/motion.css`. */
+
+::view-transition-old(.page-out) {
+  animation: 180ms var(--ease-out) both wt-recede;
+}
+
+::view-transition-new(.page-in) {
+  animation: 340ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both wt-lift;
+}
+
+::view-transition-old(.page-to-left) {
+  --wt-recede-x: -14px;
+  animation: 190ms var(--ease-out) both wt-recede;
+}
+
+::view-transition-new(.page-from-right) {
+  --wt-lift-x: 22px;
+  animation: 350ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both wt-lift;
+}
+
+::view-transition-old(.page-to-right) {
+  --wt-recede-x: 14px;
+  animation: 190ms var(--ease-out) both wt-recede;
+}
+
+::view-transition-new(.page-from-left) {
+  --wt-lift-x: -22px;
+  animation: 350ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both wt-lift;
+}
+
+/* Suspense sheet loader reveal */
+
+::view-transition-old(.sheet-out) {
+  animation: 160ms var(--ease-out) both wt-recede;
+}
+
+::view-transition-new(.sheet-in) {
+  --wt-lift-y: 12px;
+  animation: 260ms var(--ease-out) both wt-lift;
+}
+
+/* Same-route dynamic crossfade */
+
+::view-transition-old(.case-crossfade) {
+  animation: 160ms var(--ease-out) both wt-recede;
+}
+
+::view-transition-new(.case-crossfade) {
+  --wt-lift-y: 14px;
+  animation: 300ms cubic-bezier(0.16, 1, 0.3, 1) 35ms both wt-lift;
+}
+
+@keyframes wt-recede {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(
+        var(--wt-recede-x, 0px),
+        var(--wt-recede-y, -6px),
+        0
+      )
+      scale(var(--wt-recede-s, 0.99));
+  }
+}
+
+@keyframes wt-lift {
+  from {
+    opacity: 0;
+    transform: translate3d(
+        var(--wt-lift-x, 0px),
+        var(--wt-lift-y, 16px),
+        0
+      )
+      scale(var(--wt-lift-s, 0.994));
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes page-slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Editorial scene choreography — route heroes                         */
+/* frame → subject → evidence → settle                                 */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .page-hero .breadcrumbs,
+  .project-hero .breadcrumbs,
+  .article-shell > .breadcrumbs {
+    animation: scene-frame-in 560ms var(--ease-out) 30ms both;
+  }
+
+  .page-hero .eyebrow,
+  .project-hero .project-kicker,
+  .article-header .article-meta {
+    animation: scene-frame-in 580ms var(--ease-out) 100ms both;
+  }
+
+  .page-hero .page-title,
+  .article-header .article-title {
+    animation: scene-subject-in 720ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+  }
+
+  .page-hero .page-hero-copy > *,
+  .project-hero .project-tagline,
+  .project-hero .project-intro,
+  .article-header .article-excerpt {
+    animation: scene-evidence-in 560ms var(--ease-out) both;
+  }
+
+  .page-hero .page-hero-copy > :nth-child(1),
+  .project-hero .project-tagline,
+  .article-header .article-excerpt {
+    animation-delay: 260ms;
+  }
+
+  .page-hero .page-hero-copy > :nth-child(2),
+  .project-hero .project-intro {
+    animation-delay: 330ms;
+  }
+
+  .page-hero .page-hero-copy > :nth-child(3) {
+    animation-delay: 390ms;
+  }
+
+  .page-hero .page-hero-copy > :nth-child(n + 4) {
+    animation-delay: 440ms;
+  }
+
+  .project-hero .project-meta,
+  .article-header .article-byline {
+    animation: scene-settle-in 480ms var(--ease-out) both;
+  }
+
+  .project-hero .project-meta {
+    animation-delay: 390ms;
+  }
+
+  .article-header .article-byline {
+    animation-delay: 400ms;
+  }
+}
+
+/* Archive + journal index scenes: controls frame in, rows follow in a short
+   stagger. `backwards` fill only holds the opening of the entrance, then
+   hands transform back to hover and press transitions. */
+@media (prefers-reduced-motion: no-preference) {
+  .archive-section .archive-controls {
+    animation: scene-frame-in 520ms var(--ease-out) 240ms backwards;
+  }
+
+  .archive-section .project-list > * {
+    animation: scene-frame-in 520ms var(--ease-out) backwards;
+  }
+
+  .archive-section .project-list > :nth-child(1) {
+    animation-delay: 300ms;
+  }
+
+  .archive-section .project-list > :nth-child(2) {
+    animation-delay: 345ms;
+  }
+
+  .archive-section .project-list > :nth-child(3) {
+    animation-delay: 390ms;
+  }
+
+  .archive-section .project-list > :nth-child(4) {
+    animation-delay: 435ms;
+  }
+
+  .archive-section .project-list > :nth-child(n + 5) {
+    animation-delay: 480ms;
+  }
+
+  .blog-index .blog-index-top {
+    animation: scene-frame-in 520ms var(--ease-out) 240ms backwards;
+  }
+
+  .blog-index .post-list > * {
+    animation: scene-frame-in 520ms var(--ease-out) backwards;
+  }
+
+  .blog-index .post-list > :nth-child(1) {
+    animation-delay: 300ms;
+  }
+
+  .blog-index .post-list > :nth-child(2) {
+    animation-delay: 350ms;
+  }
+
+  .blog-index .post-list > :nth-child(3) {
+    animation-delay: 400ms;
+  }
+
+  .blog-index .post-list > :nth-child(n + 4) {
+    animation-delay: 450ms;
+  }
+
+  .blog-index .blog-empty {
+    animation: scene-frame-in 520ms var(--ease-out) 280ms backwards;
+  }
+}
+
+/* Below-the-fold closing beats settle as they scroll into view. View
+   timelines are progressive enhancement: browsers without them keep the
+   elements fully visible. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .project-footer,
+    .article-siblings,
+    .article-footer {
+      animation: scene-settle-in 420ms var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 42%;
+    }
+
+    .article-content > * {
+      animation: scene-settle-in 380ms var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+
+@keyframes scene-frame-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes scene-subject-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0 0 -12% 0);
+  }
+}
+
+@keyframes scene-evidence-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+    clip-path: inset(-8% 10% -8% 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(-8% 0 -8% 0);
+  }
+}
+
+@keyframes scene-settle-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Trace rail (desktop ≥1200px)                                        */
+/* ------------------------------------------------------------------ */
+
+.trace-rail {
+  display: none;
+}
+
+@media (min-width: 1200px) {
+  .trace-rail {
+    display: flex;
+    position: fixed;
+    z-index: 40;
+    top: calc(var(--header-h) + 2.25rem);
+    bottom: 2.25rem;
+    left: max(1rem, calc((100vw - 84rem) / 2 - 1.75rem));
+    width: 1.25rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    pointer-events: none;
+  }
+
+  .trace-rail-label {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+    font-size: var(--text-micro, 0.75rem);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+    opacity: 0.82;
+  }
+
+  .trace-rail-track {
+    position: relative;
+    flex: 1;
+    width: 1px;
+    background: var(--line);
+    overflow: hidden;
+  }
+
+  .trace-rail-progress {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--accent), var(--accent-bright));
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .trace-rail-progress {
+      animation: rail-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    @keyframes rail-progress {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+  }
+
+  .trace-rail-mark {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 1px;
+    background: var(--accent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 55%, transparent);
+    opacity: 0.92;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Cinematic Aperture Boot Loader (first visit, GPU-only off-thread)   */
+/* ------------------------------------------------------------------ */
+
+html[data-aperture="skip"] .cinematic-aperture {
+  display: none !important;
+}
+
+.cinematic-aperture {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  overflow: hidden;
+  animation: aperture-fade-root 620ms linear both;
+}
+
+.cinematic-aperture-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--canvas);
+  will-change: transform;
+}
+
+.cinematic-aperture-panel--top {
+  top: 0;
+  border-bottom: 1px solid var(--line);
+  animation: aperture-open-top 400ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.cinematic-aperture-panel--bottom {
+  bottom: 0;
+  border-top: 1px solid var(--line);
+  animation: aperture-open-bottom 400ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+}
+
+.cinematic-aperture-beam {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  margin-top: -0.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent) 22%,
+    var(--accent-bright) 50%,
+    var(--accent) 78%,
+    transparent 100%
+  );
+  transform-origin: center center;
+  animation: aperture-beam 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+
+.cinematic-aperture-hud {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--surface);
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: var(--text-micro, 0.75rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transform: translate3d(-50%, -50%, 0);
+  animation: aperture-hud 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.cinematic-aperture-mark {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.cinematic-aperture-code {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cinematic-aperture-sep {
+  width: 1px;
+  height: 0.75rem;
+  background: var(--line-strong);
+}
+
+.cinematic-aperture-status {
+  color: var(--accent);
+}
+
+.cinematic-aperture-corner {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  border-color: color-mix(in srgb, var(--accent) 68%, transparent);
+  border-style: solid;
+  border-width: 0;
+  animation: aperture-corner-out 440ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.cinematic-aperture-corner--tl {
+  top: 1.5rem;
+  left: 1.5rem;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.cinematic-aperture-corner--tr {
+  top: 1.5rem;
+  right: 1.5rem;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.cinematic-aperture-corner--bl {
+  bottom: 1.5rem;
+  left: 1.5rem;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.cinematic-aperture-corner--br {
+  bottom: 1.5rem;
+  right: 1.5rem;
+  border-bottom-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+@keyframes aperture-fade-root {
+  0%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes aperture-beam {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  42% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes aperture-hud {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.95);
+  }
+  28%,
+  56% {
+    opacity: 1;
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -56%, 0) scale(0.98);
+  }
+}
+
+@keyframes aperture-open-top {
+  from {
+    transform: translate3d(0, 0%, 0);
+  }
+  to {
+    transform: translate3d(0, -102%, 0);
+  }
+}
+
+@keyframes aperture-open-bottom {
+  from {
+    transform: translate3d(0, 0%, 0);
+  }
+  to {
+    transform: translate3d(0, 102%, 0);
+  }
+}
+
+@keyframes aperture-corner-out {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Optical Sheet Loader (Next.js route loading.tsx boundaries)         */
+/* ------------------------------------------------------------------ */
+
+.optical-loader {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - var(--header-h, 4.25rem));
+  padding: clamp(2rem, 6vw, 4rem) var(--gutter, 1.5rem);
+  background: var(--canvas);
+  color: var(--ink);
+}
+
+.optical-loader-rail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 160;
+  height: 2px;
+  background: color-mix(in srgb, var(--line) 75%, transparent);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.optical-loader-beam {
+  display: block;
+  width: 36%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent) 48%,
+    var(--accent-bright) 78%,
+    transparent 100%
+  );
+  animation: optical-beam-sweep 720ms var(--ease-in-out) infinite;
+}
+
+.optical-loader-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  width: min(100%, 22rem);
+  padding: 2.4rem 1.75rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--surface);
+  overflow: hidden;
+  animation: optical-stage-enter 240ms var(--ease-out) both;
+}
+
+.optical-loader-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--ink) 4.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--ink) 4.5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+  mask-image: radial-gradient(circle at 50% 45%, #000 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 18%, transparent 82%);
+  pointer-events: none;
+}
+
+.optical-loader-corner {
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-color: color-mix(in srgb, var(--accent) 65%, transparent);
+  border-style: solid;
+  border-width: 0;
+}
+
+.optical-loader-corner--tl {
+  top: 0.6rem;
+  left: 0.6rem;
+  border-top-width: 1.25px;
+  border-left-width: 1.25px;
+}
+
+.optical-loader-corner--tr {
+  top: 0.6rem;
+  right: 0.6rem;
+  border-top-width: 1.25px;
+  border-right-width: 1.25px;
+}
+
+.optical-loader-corner--bl {
+  bottom: 0.6rem;
+  left: 0.6rem;
+  border-bottom-width: 1.25px;
+  border-left-width: 1.25px;
+}
+
+.optical-loader-corner--br {
+  bottom: 0.6rem;
+  right: 0.6rem;
+  border-bottom-width: 1.25px;
+  border-right-width: 1.25px;
+}
+
+.optical-loader-reticle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+}
+
+.optical-loader-axis {
+  position: absolute;
+  background: var(--line-strong);
+  opacity: 0.55;
+}
+
+.optical-loader-axis--h {
+  width: 100%;
+  height: 1px;
+}
+
+.optical-loader-axis--v {
+  width: 1px;
+  height: 100%;
+}
+
+.optical-loader-ring {
+  position: absolute;
+  border-radius: 999px;
+}
+
+.optical-loader-ring--outer {
+  inset: 0.2rem;
+  border: 1px solid var(--line-strong);
+  border-top-color: var(--accent);
+  border-right-color: color-mix(in srgb, var(--accent-bright) 70%, transparent);
+  animation: optical-ring-spin 900ms linear infinite;
+}
+
+.optical-loader-ring--inner {
+  inset: 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, var(--line));
+}
+
+.optical-loader-core {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 999px;
+  background: var(--accent);
+  animation: optical-core-pulse 1.2s var(--ease-in-out) infinite;
+}
+
+.optical-loader-meta {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--text-label, 0.8125rem);
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.optical-loader-code {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-size: var(--text-micro, 0.75rem);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.optical-loader-track {
+  position: relative;
+  z-index: 1;
+  width: 8.5rem;
+  height: 1px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.optical-loader-track-fill {
+  display: block;
+  width: 42%;
+  height: 100%;
+  background: var(--accent);
+  animation: optical-beam-sweep 840ms var(--ease-in-out) infinite;
+}
+
+@keyframes optical-beam-sweep {
+  0% {
+    transform: translate3d(-115%, 0, 0);
+  }
+  100% {
+    transform: translate3d(310%, 0, 0);
+  }
+}
+
+@keyframes optical-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes optical-core-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes optical-stage-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Desktop Cinema Scroll Beam + Instant SSR Cinema Stage Backdrop      */
+/* ------------------------------------------------------------------ */
+
+.cinema-scroll-rail {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 80;
+  height: 2px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.cinema-scroll-beam {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 0% 50%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+}
+
+.m-cinema-ssr-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 280ms var(--ease-out);
+}
+
+.m-cinema-ssr-frame[data-ready="true"] {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------------ */
+/* Fallbacks + reduced motion                                          */
+/* ------------------------------------------------------------------ */
+
+@media (scripting: none) {
+  [data-hero],
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  .cinematic-aperture {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cinematic-aperture {
+    display: none !important;
+  }
+
+  .optical-loader-beam,
+  .optical-loader-ring--outer,
+  .optical-loader-core,
+  .optical-loader-track-fill {
+    animation: none !important;
+  }
+
+  .optical-loader-stage {
+    animation: page-fade 160ms ease both !important;
+  }
+
+  [data-hero],
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    animation: none !important;
+  }
+
+  .trace-rail-progress,
+  .cinema-scroll-rail {
+    display: none;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 160ms !important;
+    animation-delay: 0ms !important;
+  }
+
+  ::view-transition-old(*) {
+    animation: 120ms ease both page-fade reverse !important;
+  }
+
+  ::view-transition-new(*) {
+    animation: 160ms ease both page-fade !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}

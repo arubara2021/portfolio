@@ -1,0 +1,11 @@
+﻿import { chromium } from "playwright-core";
+const browser = await chromium.launch({ executablePath: "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe", headless: true });
+const context = await browser.newContext({ viewport: { width: 375, height: 800 }, reducedMotion: "reduce" });
+const page = await context.newPage();
+await page.goto("http://localhost:3000/", { waitUntil: "networkidle" });
+await page.evaluate(() => localStorage.setItem("arun-theme", "dark"));
+await page.reload({ waitUntil: "networkidle" });
+await page.evaluate(() => { const h = [...document.querySelectorAll("h3")].find(x => x.textContent.trim() === "Athena"); h.scrollIntoView({ block: "start" }); window.scrollBy(0, -70); });
+await page.waitForTimeout(300);
+await page.screenshot({ path: "visual-review/athena-viewport-375.png" });
+await browser.close();
