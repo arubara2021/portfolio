@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { type PointerEvent as ReactPointerEvent } from "react";
-import { motion } from "motion/react";
 import { useHydrationSafeReducedMotion } from "@/lib/mobile/useHydrationSafeReducedMotion";
 import { landingContent } from "@/content/landing";
 import { socials } from "@/content/site";
@@ -26,7 +25,6 @@ import {
   MobileScrollParallax,
   MobileScrubbedText,
 } from "@/components/mobile/motion/MobileMotion";
-import { MOBILE_CURVES } from "@/lib/mobile/motionPresets";
 
 
 function updateSheen(event: ReactPointerEvent<HTMLAnchorElement>) {
@@ -59,23 +57,15 @@ export function MobileLanding({ year }: { year: number }) {
           <CinematicAtmosphere variant="mobile" />
 
           <div className="m-container m-landing-hero-inner">
-            <motion.div
-              className="m-hero-topbar"
-              initial={reduce ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reduce ? 0.12 : 0.24,
-                ease: MOBILE_CURVES.out,
-              }}
-            >
+            <div className="m-hero-topbar">
               <p className="m-eyebrow">
                 <span className="m-eyebrow-mark" aria-hidden="true" />
                 <span>{landingContent.roleLine.join(" · ")}</span>
               </p>
-            </motion.div>
+            </div>
 
-            {/* Lead: Kinetic Masked Display Headline */}
-            <MobileHeroLineReveal delay={0.02}>
+            {/* Lead: Display Headline */}
+            <MobileHeroLineReveal>
               <h1 id="m-landing-name" className="m-landing-title">
                 {landingContent.name}
                 <span className="m-landing-dot" aria-hidden="true">
@@ -85,56 +75,37 @@ export function MobileLanding({ year }: { year: number }) {
             </MobileHeroLineReveal>
 
             {/* Support: Editorial Lead with Instrument Serif Italic Emphasis */}
-            <motion.p
-              className="m-landing-lead"
-              initial={reduce ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reduce ? 0.12 : 0.32,
-                delay: reduce ? 0 : 0.06,
-                ease: MOBILE_CURVES.out,
-              }}
-            >
+            <p className="m-landing-lead">
               I design AI systems that make their reasoning{" "}
               <span className="m-landing-em">observable</span> — with{" "}
               <span className="m-landing-em">bounded memory</span>,{" "}
               <span className="m-landing-em">grounded retrieval</span>, and{" "}
               <span className="m-landing-em">deterministic verification</span>.
-            </motion.p>
+            </p>
 
             {/* Support: Balanced 2x2 Matte Surface Social Grid */}
-            <motion.div
-              initial={reduce ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: reduce ? 0.12 : 0.34,
-                delay: reduce ? 0 : 0.12,
-                ease: MOBILE_CURVES.out,
-              }}
-            >
-              <div className="m-social-grid" aria-label="Social profiles">
-                {socials.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="m-social-pill"
-                    aria-label={`${social.label} — ${social.handle}`}
-                    onPointerDown={updateSheen}
-                    onPointerMove={updateSheen}
-                    onPointerUp={clearSheen}
-                    onPointerLeave={clearSheen}
-                  >
-                    <span className="relative z-[1] inline-flex items-center gap-2">
-                      <SocialIcon icon={social.icon} />
-                      <span>{social.label}</span>
-                    </span>
-                    <ArrowUpRightIcon className="relative z-[1] size-3.5 text-accent/80" />
-                  </a>
-                ))}
-              </div>
-            </motion.div>
+            <div className="m-social-grid" aria-label="Social profiles">
+              {socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="m-social-pill"
+                  aria-label={`${social.label} — ${social.handle}`}
+                  onPointerDown={updateSheen}
+                  onPointerMove={updateSheen}
+                  onPointerUp={clearSheen}
+                  onPointerLeave={clearSheen}
+                >
+                  <span className="relative z-[1] inline-flex items-center gap-2">
+                    <SocialIcon icon={social.icon} />
+                    <span>{social.label}</span>
+                  </span>
+                  <ArrowUpRightIcon className="relative z-[1] size-3.5 text-accent/80" />
+                </a>
+              ))}
+            </div>
           </div>
 
             <div className="m-container relative z-[2] mt-4">

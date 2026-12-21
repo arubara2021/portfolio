@@ -57,37 +57,16 @@ export function MobileHeroEnter({
   );
 }
 
-/** Masked kinetic typography line rise for hero display titles */
+/** Hero display title wrapper — always visible at opacity: 1 (never stuck clipped on scroll/back) */
 export function MobileHeroLineReveal({
   children,
   className,
-  delay = 0,
 }: {
   children: ReactNode;
   className?: string;
   delay?: number;
 }) {
-  const reduce = useHydrationSafeReducedMotion();
-
-  if (reduce) {
-    return <div className={cn(className)}>{children}</div>;
-  }
-
-  return (
-    <div className={cn("m-mask-line", className)}>
-      <motion.div
-        initial={{ opacity: 0, y: "105%" }}
-        animate={{ opacity: 1, y: "0%" }}
-        transition={{
-          duration: 0.38,
-          delay,
-          ease: MOBILE_CURVES.out,
-        }}
-      >
-        {children}
-      </motion.div>
-    </div>
-  );
+  return <div className={cn("m-hero-title-wrap", className)}>{children}</div>;
 }
 
 /** Scroll-triggered reveal (compositor-only opacity + translateY, never stuck invisible) */
