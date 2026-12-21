@@ -52,6 +52,11 @@ const themeScript = `
   } catch (error) {}
   document.documentElement.classList.toggle("light", isLight);
   document.documentElement.style.colorScheme = isLight ? "light" : "dark";
+  try {
+    if (/\b(Instagram|FBAN|FBAV)\b/i.test(navigator.userAgent || "")) {
+      document.documentElement.classList.add("is-inapp");
+    }
+  } catch (error) {}
 })();
 `;
 

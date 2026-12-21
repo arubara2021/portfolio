@@ -81,6 +81,11 @@ html.light .topo-rim-glow {
   opacity: 0.62;
 }
 
+/* Pause continuous SVG contour pulses in Instagram/Meta in-app WebView to prevent tile clipping */
+html.is-inapp .topo-pulse {
+  display: none;
+}
+
 .topo-line {
   fill: none;
   stroke: color-mix(in srgb, var(--ink) 10%, transparent);

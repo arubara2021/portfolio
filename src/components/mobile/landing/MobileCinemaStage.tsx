@@ -693,7 +693,8 @@ export function MobileCinemaStage({
       if (rect.width < 4 || rect.height < 4) return;
       width = Math.floor(rect.width);
       height = Math.floor(rect.height);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const isInApp = document.documentElement.classList.contains("is-inapp");
+      dpr = Math.min(window.devicePixelRatio || 1, isInApp ? 1.25 : 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
     };
