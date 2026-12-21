@@ -22,7 +22,6 @@ import {
   MobileHeroLineReveal,
   MobileRollLink,
   MobileScrollBeam,
-  MobileScrollParallax,
   MobileScrubbedText,
 } from "@/components/mobile/motion/MobileMotion";
 
@@ -109,10 +108,8 @@ export function MobileLanding({ year }: { year: number }) {
           </div>
 
             <div className="m-container relative z-[2] mt-4">
-            <MobileScrollParallax yRange={[0, -10]} scaleRange={[1, 0.992]}>
               <MobileCinemaStage variant="mobile" autoPlayDefault={false} />
-            </MobileScrollParallax>
-          </div>
+            </div>
         </section>
 
         {/* 01 — About & Focus Pillars */}

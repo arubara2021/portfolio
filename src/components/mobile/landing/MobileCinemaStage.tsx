@@ -924,7 +924,7 @@ export function MobileCinemaStage({
         ref={stageRef}
         className={`m-cinema-card ${isDesktop ? "m-cinema-card--desktop" : "m-cinema-card--mobile"}`}
         style={reduce || !isDesktop ? undefined : { rotateX, rotateY }}
-        initial={reduce ? false : { opacity: 0, scale: isDesktop ? 1.02 : 1 }}
+        initial={reduce || !isDesktop ? false : { opacity: 0, scale: 1.02 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: reduce ? 0.14 : 0.56, delay: reduce ? 0 : 0.08, ease: [0.16, 1, 0.3, 1] }}
         role="region"

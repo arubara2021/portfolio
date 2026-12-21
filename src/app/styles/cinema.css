@@ -76,18 +76,9 @@ html.light .topo-rim-glow {
 }
 
 .topo-atmo--mobile .topo-svg {
-  mask-image: radial-gradient(
-    110% 85% at 50% 62%,
-    #000 0%,
-    rgba(0, 0, 0, 0.55) 55%,
-    transparent 100%
-  );
-  -webkit-mask-image: radial-gradient(
-    110% 85% at 50% 62%,
-    #000 0%,
-    rgba(0, 0, 0, 0.55) 55%,
-    transparent 100%
-  );
+  mask-image: none;
+  -webkit-mask-image: none;
+  opacity: 0.62;
 }
 
 .topo-line {
