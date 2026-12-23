@@ -16,8 +16,8 @@ type UseSwipeOptions = {
   distanceThreshold?: number;
   velocityThreshold?: number;
   onDragProgress?: (offsetPx: number) => void;
-  onSwipePrev?: () => void;
-  onSwipeNext?: () => void;
+  onSwipePrev?: (velocityPxPerSec?: number) => void;
+  onSwipeNext?: (velocityPxPerSec?: number) => void;
   onCancel?: () => void;
 };
 
@@ -28,6 +28,9 @@ type GestureState = {
   startTime: number;
   locked: SwipeAxis | null;
   lastOffset: number;
+  prevOffset: number;
+  prevTime: number;
+  lastTime: number;
 };
 
 /**
@@ -55,13 +58,17 @@ export function useSwipeGesture({
       if (event.button > 0) return;
       if (activeRef.current) return; // Multi-touch guard
 
+      const now = performance.now();
       activeRef.current = {
         pointerId: event.pointerId,
         startX: event.clientX,
         startY: event.clientY,
-        startTime: performance.now(),
+        startTime: now,
         locked: null,
         lastOffset: 0,
+        prevOffset: 0,
+        prevTime: now,
+        lastTime: now,
       };
     },
     [],
@@ -96,7 +103,15 @@ export function useSwipeGesture({
         visualOffset = rubberBand(raw, 48);
       }
 
-      state.lastOffset = raw;
+      const now = performance.now();
+      if (now - state.lastTime > 4) {
+        state.prevOffset = state.lastOffset;
+        state.prevTime = state.lastTime;
+        state.lastOffset = raw;
+        state.lastTime = now;
+      } else {
+        state.lastOffset = raw;
+      }
       onDragProgress?.(visualOffset);
     },
     [axis, canStepNext, canStepPrev, onCancel, onDragProgress],
@@ -120,13 +135,17 @@ export function useSwipeGesture({
       const triggered =
         Math.abs(raw) >= distanceThreshold || velocity >= velocityThreshold;
 
+      const instDt = Math.max(8, state.lastTime - state.prevTime);
+      const instVelocityPxPerSec = ((state.lastOffset - state.prevOffset) / instDt) * 1000;
+      const clampedVelocity = Math.max(-2200, Math.min(2200, instVelocityPxPerSec));
+
       if (triggered) {
         if (raw > 0 && canStepPrev && onSwipePrev) {
-          onSwipePrev();
+          onSwipePrev(clampedVelocity);
           return;
         }
         if (raw < 0 && canStepNext && onSwipeNext) {
-          onSwipeNext();
+          onSwipeNext(clampedVelocity);
           return;
         }
       }

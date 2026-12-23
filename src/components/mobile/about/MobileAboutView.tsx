@@ -16,6 +16,8 @@ import {
   MobileRollLink,
 } from "@/components/mobile/motion/MobileMotion";
 import { MOBILE_CURVES, MOBILE_SPRING_SNAPPY } from "@/lib/mobile/motionPresets";
+import { AccessibleSplitHeading } from "@/components/mobile/motion/AccessibleSplitHeading";
+import { CinematicStaggerGroup } from "@/components/mobile/motion/CinematicPrimitives";
 import { pageEnter, pageExit } from "@/lib/view-transitions";
 
 export function MobileAboutView() {
@@ -88,9 +90,13 @@ export function MobileAboutView() {
                 <span className="m-eyebrow-mark" aria-hidden="true" />
                 <span>Technical focus</span>
               </p>
-              <h2 id="m-about-stack" className="m-section-title mt-1.5">
-                Tools, arranged by the job they do.
-              </h2>
+              <AccessibleSplitHeading
+                as="h2"
+                id="m-about-stack"
+                mode="scroll"
+                text="Tools, arranged by the job they do."
+                className="m-section-title mt-1.5"
+              />
             </MobileCurtainReveal>
 
             <div
@@ -178,9 +184,13 @@ export function MobileAboutView() {
                 <span className="m-eyebrow-mark" aria-hidden="true" />
                 <span>Operating principles</span>
               </p>
-              <h2 id="m-about-principles" className="m-section-title mt-1.5">
-                Four commitments behind every architecture.
-              </h2>
+              <AccessibleSplitHeading
+                as="h2"
+                id="m-about-principles"
+                mode="scroll"
+                text="Four commitments behind every architecture."
+                className="m-section-title mt-1.5"
+              />
             </MobileCurtainReveal>
 
             <div ref={principlesRef} className="m-principles-timeline">
@@ -195,14 +205,12 @@ export function MobileAboutView() {
                 )}
               </div>
 
-              <div className="space-y-3 pl-5">
-                {aboutContent.principles.map((principle, idx) => (
-                  <MobileCurtainReveal
+              <CinematicStaggerGroup className="space-y-3 pl-5" stagger="medium">
+                {aboutContent.principles.map((principle) => (
+                  <div
                     key={principle.number}
-                    delay={idx * 0.035}
-                    variant="frame"
+                    className="m-surface-card cm-float-card rounded-xl border border-line bg-surface p-4"
                   >
-                    <div className="m-surface-card rounded-xl border border-line bg-surface p-4">
                       <div className="flex items-baseline gap-2.5">
                         <span className="m-mono-num text-xs text-accent">
                           {principle.number}
@@ -215,10 +223,9 @@ export function MobileAboutView() {
                       <p className="text-sm leading-relaxed text-muted">
                         {principle.body}
                       </p>
-                    </div>
-                  </MobileCurtainReveal>
+                  </div>
                 ))}
-              </div>
+              </CinematicStaggerGroup>
             </div>
           </div>
         </section>

@@ -1,44 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
+import { MoonStar, SunMedium } from "lucide-react";
+import { useTheme } from "@/components/site/ThemeProvider";
 import { useHydrationSafeReducedMotion } from "@/lib/mobile/useHydrationSafeReducedMotion";
 import { siteConfig } from "@/content/site";
-import { ThemeToggle } from "@/components/site/ThemeToggle";
-import { MobileScrollBeam } from "@/components/mobile/motion/MobileMotion";
-
-const ROUTE_CODES: ReadonlyArray<{ match: string; label: string }> = [
-  { match: "/portfolio", label: "Portfolio" },
-  { match: "/projects", label: "Work" },
-  { match: "/blog", label: "Blog" },
-  { match: "/about", label: "About" },
-];
+import { EASE } from "@/lib/motion";
 
 export function MobileHeaderStrip() {
-  const pathname = usePathname() || "/";
+  const { theme, mounted, toggleTheme } = useTheme();
   const reduce = useHydrationSafeReducedMotion();
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const update = () => {
-      setScrolled(window.scrollY > 18);
-    };
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
-  }, []);
-
-  const activeLabel =
-    ROUTE_CODES.find(
-      (item) => pathname === item.match || pathname.startsWith(`${item.match}/`),
-    )?.label ?? "Sheet";
+  const isLight = mounted && theme === "light";
 
   return (
-    <header
-      className="m-header-strip"
-      data-scrolled={scrolled ? "true" : "false"}
-    >
+    <header className="m-header-strip">
       <div className="m-header-inner">
         <Link
           href="/"
@@ -47,35 +23,49 @@ export function MobileHeaderStrip() {
           aria-label={`${siteConfig.name} — cover sheet`}
         >
           <span className="m-header-dot" aria-hidden="true" />
-          <span>{siteConfig.brand}</span>
+          <span>Arun</span>
         </Link>
 
-        <button
-          type="button"
-          className="m-header-route"
-          aria-live="polite"
-          aria-label={`${activeLabel} — scroll to top`}
-          onClick={() =>
-            window.scrollTo({
-              top: 0,
-              behavior: reduce ? "auto" : "smooth",
-            })
-          }
-        >
-          <span className="m-header-route-dot" aria-hidden="true" />
-          <span>{activeLabel}</span>
-        </button>
-
         <div className="m-header-actions">
-          <ThemeToggle />
+          <button
+            type="button"
+            onClick={(event) => {
+              toggleTheme(event.currentTarget);
+            }}
+            aria-label={isLight ? "Switch to dark theme" : "Switch to light theme"}
+            title={isLight ? "Switch to dark theme" : "Switch to light theme"}
+            data-theme-toggle
+            className="m-theme-orb"
+          >
+            <span className="m-theme-orb-stack" aria-hidden="true">
+              <motion.span
+                initial={false}
+                animate={
+                  isLight
+                    ? { opacity: 1, rotate: 0, scale: 1 }
+                    : { opacity: 0, rotate: -70, scale: 0.72 }
+                }
+                transition={reduce ? { duration: 0.1 } : { duration: 0.24, ease: EASE }}
+                className="m-theme-orb-icon"
+              >
+                <SunMedium className="size-[1.05rem]" strokeWidth={2} />
+              </motion.span>
+              <motion.span
+                initial={false}
+                animate={
+                  isLight
+                    ? { opacity: 0, rotate: 70, scale: 0.72 }
+                    : { opacity: 1, rotate: 0, scale: 1 }
+                }
+                transition={reduce ? { duration: 0.1 } : { duration: 0.24, ease: EASE }}
+                className="m-theme-orb-icon"
+              >
+                <MoonStar className="size-[1.05rem]" strokeWidth={1.9} />
+              </motion.span>
+            </span>
+          </button>
         </div>
       </div>
-
-      {!reduce ? (
-        <div className="m-header-progress-track" aria-hidden="true">
-          <MobileScrollBeam className="m-header-progress-fill" />
-        </div>
-      ) : null}
     </header>
   );
 }

@@ -1,0 +1,72 @@
+[
+  {
+    "tag": "main",
+    "id": "main",
+    "cls": "landing-root",
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 3024,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "section",
+    "id": "",
+    "cls": "landing-hero",
+    "x": 64,
+    "y": 36,
+    "w": 1152,
+    "h": 465,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "section",
+    "id": "",
+    "cls": "landing-section",
+    "x": 0,
+    "y": 585,
+    "w": 1280,
+    "h": 551,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "section",
+    "id": "",
+    "cls": "landing-section landing-work",
+    "x": 0,
+    "y": 1136,
+    "w": 1280,
+    "h": 1218,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "section",
+    "id": "",
+    "cls": "landing-section landing-portfolio",
+    "x": 0,
+    "y": 2354,
+    "w": 1280,
+    "h": 342,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "footer",
+    "id": "contact",
+    "cls": "landing-closing",
+    "x": 0,
+    "y": 2696,
+    "w": 1280,
+    "h": 328,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "nav",
+    "id": "",
+    "cls": "",
+    "x": 394,
+    "y": 835,
+    "w": 435,
+    "h": 44,
+    "inlineTransform": ""
+  }
+]

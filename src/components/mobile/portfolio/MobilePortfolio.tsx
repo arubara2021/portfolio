@@ -22,6 +22,8 @@ import {
   MobileHeroLineReveal,
   MobileRollLink,
 } from "@/components/mobile/motion/MobileMotion";
+import { AccessibleSplitHeading } from "@/components/mobile/motion/AccessibleSplitHeading";
+import { CinematicStaggerGroup } from "@/components/mobile/motion/CinematicPrimitives";
 import { pageEnter, pageExit } from "@/lib/view-transitions";
 
 const secondarySystems = [...referenceWork, ...engineeringBuilds];
@@ -80,9 +82,12 @@ export function MobilePortfolio({
                 <span className="m-eyebrow-mark" aria-hidden="true" />
                 <span>Evidence</span>
               </p>
-              <h2 className="m-section-title mt-1.5">
-                Measured in the work, not asserted on top of it.
-              </h2>
+              <AccessibleSplitHeading
+                as="h2"
+                mode="scroll"
+                text="Measured in the work, not asserted on top of it."
+                className="m-section-title mt-1.5"
+              />
             </MobileCurtainReveal>
           </div>
           <MobileProofReel />
@@ -93,9 +98,13 @@ export function MobilePortfolio({
           <div className="m-container">
             <MobileCurtainReveal>
               <div className="m-section-head">
-                <h2 id="m-pf-work" className="m-section-title">
-                  Selected work
-                </h2>
+                <AccessibleSplitHeading
+                  as="h2"
+                  id="m-pf-work"
+                  mode="scroll"
+                  text="Selected work"
+                  className="m-section-title"
+                />
                 <MobileRollLink
                   href="/projects"
                   label="Browse all 8"
@@ -112,7 +121,7 @@ export function MobilePortfolio({
                 <span className="m-eyebrow-mark" aria-hidden="true" />
                 <span>Additional systems ({secondarySystems.length})</span>
               </p>
-              <div className="grid grid-cols-1 gap-2">
+              <CinematicStaggerGroup className="grid grid-cols-1 gap-2" stagger="tight">
                 {secondarySystems.map((project) => (
                   <Link
                     key={project.slug}
@@ -131,7 +140,7 @@ export function MobilePortfolio({
                     <ArrowUpRightIcon className="size-3.5 shrink-0 text-muted" />
                   </Link>
                 ))}
-              </div>
+              </CinematicStaggerGroup>
             </div>
           </div>
         </section>
@@ -141,9 +150,13 @@ export function MobilePortfolio({
           <div className="m-container">
             <MobileCurtainReveal>
               <div className="m-section-head">
-                <h2 id="m-pf-writing" className="m-section-title">
-                  Engineering notes
-                </h2>
+                <AccessibleSplitHeading
+                  as="h2"
+                  id="m-pf-writing"
+                  mode="scroll"
+                  text="Engineering notes"
+                  className="m-section-title"
+                />
                 <MobileRollLink
                   href="/blog"
                   label="All notes"

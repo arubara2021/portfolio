@@ -19,6 +19,7 @@ import { useHydrationSafeReducedMotion } from "@/lib/mobile/useHydrationSafeRedu
 import { useSwipeGesture } from "@/lib/mobile/useSwipeGesture";
 import { MOBILE_SPRING_SHEET } from "@/lib/mobile/motionPresets";
 import { LiquidGlassFilter } from "@/components/site/LiquidGlassFilter";
+import { useLenisContext } from "@/components/mobile/motion/LenisProvider";
 
 const emptySubscribe = () => () => {};
 
@@ -60,6 +61,7 @@ export function MobileSheet({
     () => false,
   );
   const reduce = useHydrationSafeReducedMotion();
+  const { lockScroll, unlockScroll } = useLenisContext();
   const dragY = useMotionValue(0);
   const backdropOpacity = useTransform(dragY, [0, 280], [1, 0.15]);
   const panelRef = useRef<HTMLElement>(null);
@@ -92,6 +94,7 @@ export function MobileSheet({
         : null;
     dragY.set(0);
 
+    lockScroll();
     html.style.overflow = "hidden";
     html.style.overscrollBehavior = "none";
     body.style.overflow = "hidden";
@@ -197,6 +200,7 @@ export function MobileSheet({
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("focusin", handleFocusIn);
 
+      unlockScroll();
       html.style.overflow = previousHtmlOverflow;
       html.style.overscrollBehavior = previousHtmlOverscroll;
       body.style.overflow = previousBodyOverflow;
@@ -213,7 +217,7 @@ export function MobileSheet({
 
       triggerRef.current?.focus({ preventScroll: true });
     };
-  }, [dragY, open]);
+  }, [dragY, open, lockScroll, unlockScroll]);
 
   const swipeHandlers = useSwipeGesture({
     axis: "y",

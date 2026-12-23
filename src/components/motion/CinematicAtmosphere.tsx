@@ -54,21 +54,21 @@ export function CinematicAtmosphere({
         focusable="false"
       >
         {/* Closed elevation rings cradling the Portrait card */}
-        <g className="topo-group topo-group--rings">
+        <g className="topo-group topo-group--rings" data-decorative-motion={variant === "mobile" ? "" : undefined}>
           {ELEVATION_RINGS.map((d, i) => (
             <path key={`ring-${i}`} d={d} className="topo-ring" />
           ))}
         </g>
 
         {/* Secondary fine drift layer */}
-        <g className="topo-group topo-group--secondary">
+        <g className="topo-group topo-group--secondary" data-decorative-motion={variant === "mobile" ? "" : undefined}>
           {SECONDARY_CONTOURS.map((d, i) => (
             <path key={`sec-${i}`} d={d} className="topo-line topo-line--dim" />
           ))}
         </g>
 
         {/* Primary crisp contour layer */}
-        <g className="topo-group topo-group--primary">
+        <g className="topo-group topo-group--primary" data-decorative-motion={variant === "mobile" ? "" : undefined}>
           {PRIMARY_CONTOURS.map((d, i) => (
             <path
               key={`pri-${i}`}

@@ -43,7 +43,13 @@ const themeScript = `
     var path = window.location.pathname || "/";
     isAdmin = path === "/admin" || path.indexOf("/admin/") === 0;
   } catch (error) {}
-  var isLight = !isAdmin;
+  var isMobileCinematic = false;
+  try {
+    isMobileCinematic = Boolean(
+      window.matchMedia && window.matchMedia("(max-width: 768px)").matches
+    );
+  } catch (error) {}
+  var isLight = !isAdmin && !isMobileCinematic;
   try {
     var stored = window.localStorage.getItem("arun-theme");
     if (stored === "light" || stored === "dark") {

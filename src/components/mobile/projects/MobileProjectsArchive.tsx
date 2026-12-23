@@ -11,10 +11,10 @@ import {
   LinkSpinnerBadge,
   MobileCurtainReveal,
   MobileHeroEnter,
-  MobileHeroLineReveal,
   MobileRollLink,
 } from "@/components/mobile/motion/MobileMotion";
 import { MOBILE_CURVES, MOBILE_SPRING_SNAPPY } from "@/lib/mobile/motionPresets";
+import { AccessibleSplitHeading } from "@/components/mobile/motion/AccessibleSplitHeading";
 import { pageEnter, pageExit } from "@/lib/view-transitions";
 
 type FilterValue = "all" | WorkKind;
@@ -74,12 +74,17 @@ export function MobileProjectsArchive({
               <span className="m-eyebrow-mark" aria-hidden="true" />
               <span>Work archive</span>
             </p>
-            <MobileHeroLineReveal delay={0.03}>
-              <h1 className="m-page-title">
-                Systems, studies, and{" "}
-                <span className="m-serif-italic text-accent">evidence.</span>
-              </h1>
-            </MobileHeroLineReveal>
+            <AccessibleSplitHeading
+              as="h1"
+              mode="mount"
+              delay={0.04}
+              text="Systems, studies, and"
+              ariaLabel="Systems, studies, and evidence."
+              suffix={
+                <span className="m-serif-italic text-accent"> evidence.</span>
+              }
+              className="m-page-title"
+            />
             <p className="m-page-lead">
               Each system starts with the failure mode the architecture was built to
               make visible.

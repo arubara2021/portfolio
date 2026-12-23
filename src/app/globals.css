@@ -16,5 +16,6 @@
 @import "./styles/mobile/landing.css";
 @import "./styles/mobile/views.css";
 @import "./styles/mobile/motion.css";
+@import "./styles/mobile/cinematic-tokens.css";
 @import "./styles/controls.css";
 @import "./styles/cinema.css";

@@ -13,10 +13,10 @@ import {
   LinkSpinnerBadge,
   MobileCurtainReveal,
   MobileHeroEnter,
-  MobileHeroLineReveal,
   MobileRollLink,
 } from "@/components/mobile/motion/MobileMotion";
 import { MOBILE_CURVES, MOBILE_SPRING_SNAPPY } from "@/lib/mobile/motionPresets";
+import { AccessibleSplitHeading } from "@/components/mobile/motion/AccessibleSplitHeading";
 import { pageEnter, pageExit } from "@/lib/view-transitions";
 
 export function MobileBlogIndex({
@@ -47,12 +47,17 @@ export function MobileBlogIndex({
               <span className="m-eyebrow-mark" aria-hidden="true" />
               <span>Engineering notes</span>
             </p>
-            <MobileHeroLineReveal delay={0.03}>
-              <h1 className="m-page-title">
-                Notes from building{" "}
-                <span className="m-serif-italic text-accent">AI systems.</span>
-              </h1>
-            </MobileHeroLineReveal>
+            <AccessibleSplitHeading
+              as="h1"
+              mode="mount"
+              delay={0.04}
+              text="Notes from building"
+              ariaLabel="Notes from building AI systems."
+              suffix={
+                <span className="m-serif-italic text-accent"> AI systems.</span>
+              }
+              className="m-page-title"
+            />
             <p className="m-page-lead">
               {posts.length} published {posts.length === 1 ? "note" : "notes"} on
               retrieval quality, agent verification, and deterministic boundaries.

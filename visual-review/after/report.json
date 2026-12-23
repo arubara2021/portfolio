@@ -1,0 +1,1049 @@
+{
+  "mode": "after",
+  "base": "http://127.0.0.1:3000",
+  "timestamp": "2026-12-23T16:09:20.867Z",
+  "desktop": {
+    "1280x900:/": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -53,
+          "right": 1351
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -53,
+          "right": 1351
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -53,
+          "right": 1351
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -53,
+          "right": 1351
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -53,
+          "right": 1351
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -53,
+          "right": 1351
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -53,
+          "right": 1351
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -71,
+          "right": 1351
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -71,
+          "right": 1351
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -71,
+          "right": 1351
+        }
+      ],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": true,
+      "motionPaused": "false",
+      "domCount": 7,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    "1280x900:/projects": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": true,
+      "motionPaused": "false",
+      "domCount": 8,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    "1280x900:/about": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": true,
+      "motionPaused": "false",
+      "domCount": 14,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    "1280x900:health": {
+      "errors": [],
+      "failedRequests": [],
+      "warnings": []
+    },
+    "1440x900:/": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -60,
+          "right": 1520
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -60,
+          "right": 1520
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -60,
+          "right": 1520
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -60,
+          "right": 1520
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -60,
+          "right": 1520
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -60,
+          "right": 1520
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -60,
+          "right": 1520
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -80,
+          "right": 1520
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -80,
+          "right": 1520
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -80,
+          "right": 1520
+        }
+      ],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": true,
+      "motionPaused": "false",
+      "domCount": 7,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    "1440x900:/projects": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": true,
+      "motionPaused": "false",
+      "domCount": 8,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    "1440x900:/about": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": true,
+      "motionPaused": "false",
+      "domCount": 14,
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    "1440x900:health": {
+      "errors": [],
+      "failedRequests": [],
+      "warnings": []
+    }
+  },
+  "tablet": {
+    "820x1024:/": {
+      "clientWidth": 820,
+      "scrollWidth": 820,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": 639,
+          "right": 1068
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 639,
+          "right": 1068
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 687,
+          "right": 1012
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 735,
+          "right": 956
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -401,
+          "right": 1242
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -401,
+          "right": 1242
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -401,
+          "right": 1242
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -401,
+          "right": 1242
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -401,
+          "right": 1242
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -401,
+          "right": 1242
+        }
+      ],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": true,
+      "motionPaused": "false"
+    }
+  },
+  "mobile": {
+    "390:/": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": 445,
+          "right": 944
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 445,
+          "right": 944
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 501,
+          "right": 878
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 556,
+          "right": 813
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -710,
+          "right": 1140
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -710,
+          "right": 1140
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -710,
+          "right": 1140
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -710,
+          "right": 1140
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -710,
+          "right": 1140
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -710,
+          "right": 1140
+        }
+      ],
+      "zeroOpacitySections": [],
+      "hasLenisClass": true,
+      "isLight": false,
+      "motionPaused": "false",
+      "headingInfo": {
+        "text": "ArunKumar.",
+        "ariaLabel": "Arun Kumar.",
+        "opacity": "1"
+      }
+    },
+    "390:/portfolio": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [
+        {
+          "tag": "article",
+          "cls": "m-proof-card",
+          "left": 325,
+          "right": 599
+        },
+        {
+          "tag": "p",
+          "cls": "m-proof-val",
+          "left": 342,
+          "right": 582
+        },
+        {
+          "tag": "p",
+          "cls": "mt-1.5 text-sm font-medium text-ink",
+          "left": 342,
+          "right": 582
+        },
+        {
+          "tag": "p",
+          "cls": "mt-1 font-mono text-[length:var(--text-micro,0.75rem)] tracking-wide text-muted",
+          "left": 342,
+          "right": 582
+        },
+        {
+          "tag": "article",
+          "cls": "m-proof-card",
+          "left": 625,
+          "right": 899
+        },
+        {
+          "tag": "p",
+          "cls": "m-proof-val",
+          "left": 642,
+          "right": 882
+        },
+        {
+          "tag": "p",
+          "cls": "mt-1.5 text-sm font-medium text-ink",
+          "left": 642,
+          "right": 882
+        },
+        {
+          "tag": "p",
+          "cls": "mt-1 font-mono text-[length:var(--text-micro,0.75rem)] tracking-wide text-muted",
+          "left": 642,
+          "right": 882
+        },
+        {
+          "tag": "article",
+          "cls": "m-proof-card",
+          "left": 924,
+          "right": 1199
+        },
+        {
+          "tag": "p",
+          "cls": "m-proof-val",
+          "left": 941,
+          "right": 1182
+        }
+      ],
+      "zeroOpacitySections": [],
+      "hasLenisClass": true,
+      "isLight": false,
+      "motionPaused": "false"
+    },
+    "390:/projects": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [],
+      "zeroOpacitySections": [],
+      "hasLenisClass": true,
+      "isLight": false,
+      "motionPaused": "false"
+    },
+    "390:/projects/contextos": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [],
+      "zeroOpacitySections": [],
+      "hasLenisClass": true,
+      "isLight": false,
+      "motionPaused": "false"
+    },
+    "390:/blog": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [],
+      "zeroOpacitySections": [],
+      "hasLenisClass": true,
+      "isLight": false,
+      "motionPaused": "false"
+    },
+    "390:/about": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [],
+      "zeroOpacitySections": [],
+      "hasLenisClass": true,
+      "isLight": false,
+      "motionPaused": "false"
+    },
+    "sheetAndPause": {
+      "pauseBtnPresent": true,
+      "pauseToggledTrue": true
+    },
+    "health": {
+      "errors": [],
+      "failedRequests": [],
+      "warnings": []
+    },
+    "320:/": {
+      "clientWidth": 320,
+      "scrollWidth": 320,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [
+        {
+          "tag": "span",
+          "cls": "topo-rim-glow",
+          "left": -32,
+          "right": 352
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": 398,
+          "right": 845
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 398,
+          "right": 845
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 448,
+          "right": 787
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 498,
+          "right": 728
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -684,
+          "right": 1026
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -684,
+          "right": 1026
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -684,
+          "right": 1026
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -684,
+          "right": 1026
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -684,
+          "right": 1026
+        }
+      ],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": false,
+      "motionPaused": "false"
+    },
+    "360:/": {
+      "clientWidth": 360,
+      "scrollWidth": 360,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [
+        {
+          "tag": "span",
+          "cls": "topo-rim-glow",
+          "left": -12,
+          "right": 372
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": 418,
+          "right": 865
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 418,
+          "right": 865
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 468,
+          "right": 807
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 518,
+          "right": 748
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -664,
+          "right": 1046
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -664,
+          "right": 1046
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -664,
+          "right": 1046
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -664,
+          "right": 1046
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -664,
+          "right": 1046
+        }
+      ],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": false,
+      "motionPaused": "false"
+    },
+    "430:/": {
+      "clientWidth": 430,
+      "scrollWidth": 430,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": 453,
+          "right": 900
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 453,
+          "right": 900
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 503,
+          "right": 842
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 553,
+          "right": 783
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -629,
+          "right": 1081
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -629,
+          "right": 1081
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -629,
+          "right": 1081
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -629,
+          "right": 1081
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -629,
+          "right": 1081
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -629,
+          "right": 1081
+        }
+      ],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": false,
+      "motionPaused": "false"
+    },
+    "768:/": {
+      "clientWidth": 768,
+      "scrollWidth": 768,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": 648,
+          "right": 1143
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 648,
+          "right": 1143
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 703,
+          "right": 1078
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 758,
+          "right": 1013
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -551,
+          "right": 1343
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -551,
+          "right": 1343
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -551,
+          "right": 1343
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -551,
+          "right": 1343
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -551,
+          "right": 1343
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -551,
+          "right": 1343
+        }
+      ],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": false,
+      "motionPaused": "false"
+    }
+  },
+  "reducedMotion": {
+    "initialReduce": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": 453,
+          "right": 937
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 453,
+          "right": 937
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 506,
+          "right": 873
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 560,
+          "right": 810
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -718,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -718,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -718,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -718,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -718,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -718,
+          "right": 1132
+        }
+      ],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": false,
+      "motionPaused": "false"
+    },
+    "toggledNoPreference": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": 453,
+          "right": 937
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 453,
+          "right": 937
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 507,
+          "right": 873
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 561,
+          "right": 810
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -719,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -719,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -719,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -719,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -719,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -719,
+          "right": 1132
+        }
+      ],
+      "zeroOpacitySections": [],
+      "hasLenisClass": true,
+      "isLight": false,
+      "motionPaused": "false"
+    },
+    "toggledBackReduce": {
+      "clientWidth": 390,
+      "scrollWidth": 390,
+      "hasHorizontalOverflow": false,
+      "overflowSample": [
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": 453,
+          "right": 937
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 453,
+          "right": 937
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 506,
+          "right": 873
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": 560,
+          "right": 810
+        },
+        {
+          "tag": "g",
+          "cls": "[object SVGAnimatedString]",
+          "left": -718,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -718,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -718,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -718,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -718,
+          "right": 1132
+        },
+        {
+          "tag": "path",
+          "cls": "[object SVGAnimatedString]",
+          "left": -718,
+          "right": 1132
+        }
+      ],
+      "zeroOpacitySections": [],
+      "hasLenisClass": false,
+      "isLight": false,
+      "motionPaused": "false"
+    },
+    "health": {
+      "errors": [],
+      "failedRequests": [],
+      "warnings": []
+    }
+  },
+  "diffs": {
+    "1280x900:/": {
+      "exactEqual": false,
+      "dimensions": "1280x3024",
+      "diffPixels": 20678,
+      "totalPixels": 3870720,
+      "diffPct": 0.5342,
+      "maxChannelDelta": 170
+    },
+    "1280x900:/projects": {
+      "exactEqual": true,
+      "dimensions": "1280x2781",
+      "diffPixels": 0,
+      "totalPixels": 3559680,
+      "diffPct": 0,
+      "maxChannelDelta": 0
+    },
+    "1280x900:/about": {
+      "exactEqual": true,
+      "dimensions": "1280x3371",
+      "diffPixels": 0,
+      "totalPixels": 4314880,
+      "diffPct": 0,
+      "maxChannelDelta": 0
+    },
+    "1440x900:/": {
+      "exactEqual": false,
+      "dimensions": "1440x3096",
+      "diffPixels": 106259,
+      "totalPixels": 4458240,
+      "diffPct": 2.3834,
+      "maxChannelDelta": 175
+    },
+    "1440x900:/projects": {
+      "exactEqual": true,
+      "dimensions": "1440x2834",
+      "diffPixels": 0,
+      "totalPixels": 4080960,
+      "diffPct": 0,
+      "maxChannelDelta": 1
+    },
+    "1440x900:/about": {
+      "exactEqual": true,
+      "dimensions": "1440x3445",
+      "diffPixels": 0,
+      "totalPixels": 4960800,
+      "diffPct": 0,
+      "maxChannelDelta": 0
+    }
+  },
+  "frameAudit": {
+    "fps": 56,
+    "p95FrameTimeMs": 16.9,
+    "slowFramesPercent": 0.81,
+    "longTasksCount": 0,
+    "samples": 123
+  }
+}

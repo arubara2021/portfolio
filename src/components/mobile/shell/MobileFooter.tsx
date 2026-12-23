@@ -4,6 +4,7 @@ import Link from "next/link";
 import { siteConfig, socials } from "@/content/site";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 import { ArrowUpRightIcon, SocialIcon } from "@/components/icons";
+import { CinematicReveal } from "@/components/mobile/motion/CinematicPrimitives";
 
 export function MobileFooter() {
   const year = new Date().getFullYear();
@@ -11,6 +12,7 @@ export function MobileFooter() {
   return (
     <footer id="contact" className="m-footer">
       <div className="m-container">
+        <CinematicReveal variant="subtle">
         <p className="m-eyebrow">
           <span className="m-eyebrow-mark" aria-hidden="true" />
           <span>Contact</span>
@@ -20,15 +22,18 @@ export function MobileFooter() {
           Open to international AI systems engineering roles and research collaborations.
         </p>
 
-        <div className="m-footer-actions">
+        <div className="m-footer-actions cm-ref-actions cm-ref-actions--row">
           <a
             href={`mailto:${siteConfig.email}`}
-            className="m-btn-fill m-btn-fill--primary"
+            className="cm-ref-btn cm-ref-btn--primary"
           >
             <span>Email Arun</span>
-            <ArrowUpRightIcon className="size-3.5" />
+            <ArrowUpRightIcon className="cm-ref-btn-icon size-3.5" />
           </a>
-          <CopyEmailButton email={siteConfig.email} compact />
+          <CopyEmailButton
+            email={siteConfig.email}
+            className="cm-ref-copy-btn"
+          />
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
@@ -55,6 +60,7 @@ export function MobileFooter() {
             Principles &amp; Stack
           </Link>
         </div>
+        </CinematicReveal>
       </div>
     </footer>
   );

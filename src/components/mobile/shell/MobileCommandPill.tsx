@@ -25,6 +25,9 @@ import { MobileSheet } from "@/components/mobile/shell/MobileSheet";
 import { LinkSpinnerBadge } from "@/components/mobile/motion/MobileMotion";
 import { MOBILE_SPRING_SNAPPY } from "@/lib/mobile/motionPresets";
 import { useLiquidSheen } from "@/lib/useLiquidSheen";
+import { useLenisContext } from "@/components/mobile/motion/LenisProvider";
+import { useDecorativeMotionPause } from "@/components/mobile/motion/DecorativePauseContext";
+import { MotionTokens } from "@/lib/motion/tokens";
 
 const PILL_ITEMS = [
   { href: "/", label: "Cover", Icon: HomeIcon },
@@ -71,6 +74,8 @@ export function MobileCommandPill() {
   const [optimisticPath, setOptimisticPath] = useOptimistic(pathname);
   const [, startTransition] = useTransition();
   const reduce = useHydrationSafeReducedMotion();
+  const { scrollTo } = useLenisContext();
+  const { isPaused, togglePause } = useDecorativeMotionPause();
   const { sheenStyle, sheenHandlers } = useLiquidSheen(98);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -125,9 +130,10 @@ export function MobileCommandPill() {
     window.requestAnimationFrame(() => {
       const target = document.getElementById("contact");
       if (!target) return;
-      target.scrollIntoView({
-        behavior: reduce ? "auto" : "smooth",
-        block: "start",
+      scrollTo(target, {
+        offset: -64,
+        duration: MotionTokens.duration.long,
+        immediate: reduce,
       });
       window.history.replaceState(null, "", "#contact");
     });
@@ -295,6 +301,21 @@ export function MobileCommandPill() {
               {siteConfig.email}
             </a>
             <CopyEmailButton email={siteConfig.email} compact />
+          </div>
+
+          <div className="mt-3">
+            <button
+              type="button"
+              onClick={togglePause}
+              aria-pressed={isPaused}
+              aria-label={isPaused ? "Resume decorative motion" : "Pause decorative motion"}
+              className="cm-pause-row"
+            >
+              <span>Decorative motion</span>
+              <span className="cm-pause-badge">
+                {isPaused ? "Paused" : "On"}
+              </span>
+            </button>
           </div>
 
           <div className="m-sheet-social-row">

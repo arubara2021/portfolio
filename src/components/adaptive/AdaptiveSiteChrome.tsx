@@ -10,6 +10,7 @@ import { MobileHeaderStrip } from "@/components/mobile/shell/MobileHeaderStrip";
 import { MobileCommandPill } from "@/components/mobile/shell/MobileCommandPill";
 import { MobileFooter } from "@/components/mobile/shell/MobileFooter";
 import { useViewportTier } from "@/lib/mobile/useViewportTier";
+import { MobileCinematicShell } from "@/components/mobile/motion/MobileCinematicShell";
 import { pageEnter, pageExit } from "@/lib/view-transitions";
 
 /**
@@ -28,7 +29,7 @@ export function AdaptiveSiteChrome({
   const tier = useViewportTier();
 
   return (
-    <>
+    <MobileCinematicShell>
       {tier !== "mobile" && !isLanding ? (
         <div className="adaptive-desktop">
           <div className="trace-rail" aria-hidden="true">
@@ -82,6 +83,6 @@ export function AdaptiveSiteChrome({
           <MobileCommandPill />
         </div>
       ) : null}
-    </>
+    </MobileCinematicShell>
   );
 }

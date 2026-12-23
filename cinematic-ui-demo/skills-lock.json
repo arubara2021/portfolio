@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "antigravity-design-expert": {
+      "commit": "5e2576fe813d68e492c53034889d00022c74f3e1",
+      "computedHash": "ea527f676cf1d65faf994556a729ddee5cff078755ae882e30eb89bac9466b2a",
+      "skillPath": "skills/antigravity-design-expert/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "cinematic-ui-ux": {
+      "commit": "5e2576fe813d68e492c53034889d00022c74f3e1",
+      "computedHash": "ce4bc045b808bfb275770c376e221c36791af22929a43592956981f97cb6b741",
+      "skillPath": "skills/cinematic-ui-ux/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

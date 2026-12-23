@@ -1,0 +1,82 @@
+[
+  {
+    "tag": "header",
+    "id": "",
+    "cls": "site-header",
+    "x": 0,
+    "y": 0,
+    "w": 1440,
+    "h": 68,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "nav",
+    "id": "",
+    "cls": "desktop-nav",
+    "x": 710,
+    "y": 14,
+    "w": 418,
+    "h": 40,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "main",
+    "id": "main",
+    "cls": "",
+    "x": 0,
+    "y": 68,
+    "w": 1440,
+    "h": 2230,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "header",
+    "id": "",
+    "cls": "page-hero",
+    "x": 96,
+    "y": 68,
+    "w": 1248,
+    "h": 395,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "nav",
+    "id": "",
+    "cls": "breadcrumbs",
+    "x": 96,
+    "y": 108,
+    "w": 1248,
+    "h": 32,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "section",
+    "id": "",
+    "cls": "archive-section",
+    "x": 96,
+    "y": 463,
+    "w": 1248,
+    "h": 1623,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "footer",
+    "id": "contact",
+    "cls": "site-footer",
+    "x": 0,
+    "y": 2298,
+    "w": 1440,
+    "h": 536,
+    "inlineTransform": ""
+  },
+  {
+    "tag": "nav",
+    "id": "",
+    "cls": "",
+    "x": 608,
+    "y": 2773,
+    "w": 206,
+    "h": 36,
+    "inlineTransform": ""
+  }
+]

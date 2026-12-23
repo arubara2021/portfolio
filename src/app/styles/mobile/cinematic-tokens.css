@@ -1,0 +1,242 @@
+/* ------------------------------------------------------------------ */
+/* Mobile-Only Cinematic Motion & Spatial Depth Tokens (<= 768px)      */
+/* Strictly isolated from tablet (769–879px) and desktop (>= 880px).   */
+/* Mirrors `src/lib/motion/tokens.ts` timing and easing constants.     */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 768px) {
+  :root,
+  .m-root,
+  .adaptive-mobile,
+  .m-sheet-panel {
+    /* Motion tokens (mirror of MotionTokens in lib/motion/tokens.ts) */
+    --cm-dur-instant: 0ms;
+    --cm-dur-micro: 180ms;
+    --cm-dur-short: 280ms;
+    --cm-dur-medium: 450ms;
+    --cm-dur-long: 850ms;
+    --cm-dur-cinematic: 1150ms;
+
+    --cm-ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+    --cm-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+    --cm-ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+    --cm-ease-couture: cubic-bezier(0.25, 0.1, 0.25, 1);
+
+    /* Deep dark editorial spatial palette (obsidian + smoked glass + copper rim) */
+    --cm-void: #050507;
+    --cm-obsidian: #08080a;
+    --cm-glass-card: rgba(18, 18, 24, 0.56);
+    --cm-glass-card-strong: rgba(20, 20, 27, 0.72);
+    --cm-glass-card-soft: rgba(16, 16, 22, 0.64);
+    --cm-glass-border: rgba(255, 250, 244, 0.12);
+    --cm-glass-border-lit: rgba(231, 181, 138, 0.34);
+    --cm-glass-blur: blur(12px) saturate(165%);
+    --cm-glass-blur-soft: blur(10px) saturate(150%);
+    --cm-glass-rim:
+      inset 0 1px 0 rgba(255, 252, 246, 0.2),
+      inset 0 -1px 0 rgba(211, 154, 106, 0.1);
+    --cm-glass-rim-lit:
+      inset 0 1px 0 rgba(255, 253, 248, 0.28),
+      inset 0 -1px 0 rgba(211, 154, 106, 0.18),
+      inset 0 14px 28px -22px rgba(231, 181, 138, 0.24);
+    --cm-shadow-float:
+      0 22px 48px -20px rgba(0, 0, 0, 0.82),
+      0 8px 20px -10px rgba(0, 0, 0, 0.58),
+      0 0 0 0.5px rgba(255, 250, 244, 0.06);
+    --cm-shadow-float-lit:
+      0 28px 60px -18px rgba(0, 0, 0, 0.88),
+      0 10px 26px -10px rgba(0, 0, 0, 0.64),
+      0 0 32px -16px rgba(211, 154, 106, 0.28);
+    --cm-shadow-pill:
+      0 14px 32px -14px rgba(0, 0, 0, 0.72),
+      0 2px 8px -2px rgba(0, 0, 0, 0.44);
+    --cm-aura-copper: rgba(211, 154, 106, 0.16);
+    --cm-aura-deep: rgba(42, 34, 30, 0.34);
+  }
+
+  /* Light-mode spatial parity when the visitor explicitly toggles light mode */
+  .light .m-root,
+  .light .adaptive-mobile,
+  .light .m-sheet-panel,
+  html.light {
+    --cm-void: #f5f3ee;
+    --cm-obsidian: #faf9f7;
+    --cm-glass-card: rgba(255, 253, 250, 0.66);
+    --cm-glass-card-strong: rgba(255, 253, 250, 0.82);
+    --cm-glass-card-soft: rgba(250, 248, 244, 0.76);
+    --cm-glass-border: rgba(22, 21, 19, 0.1);
+    --cm-glass-border-lit: rgba(163, 93, 44, 0.32);
+    --cm-glass-rim:
+      inset 0 1px 0 rgba(255, 255, 255, 0.94),
+      inset 0 -1px 0 rgba(163, 93, 44, 0.08);
+    --cm-glass-rim-lit:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      inset 0 -1px 0 rgba(163, 93, 44, 0.16),
+      inset 0 14px 28px -22px rgba(163, 93, 44, 0.12);
+    --cm-shadow-float:
+      0 18px 40px -18px rgba(22, 21, 19, 0.16),
+      0 6px 16px -8px rgba(22, 21, 19, 0.09);
+    --cm-shadow-float-lit:
+      0 24px 50px -18px rgba(22, 21, 19, 0.2),
+      0 8px 20px -10px rgba(22, 21, 19, 0.12),
+      0 0 26px -14px rgba(163, 93, 44, 0.18);
+    --cm-shadow-pill:
+      0 10px 24px -12px rgba(22, 21, 19, 0.18),
+      0 2px 6px -2px rgba(22, 21, 19, 0.08);
+    --cm-aura-copper: rgba(163, 93, 44, 0.11);
+    --cm-aura-deep: rgba(232, 224, 212, 0.45);
+  }
+
+  /* Perspective container for subtle Z-axis spatial depth */
+  .cm-depth-stage {
+    perspective: 960px;
+    transform-style: preserve-3d;
+  }
+
+  /* Ambient deep editorial radial layer behind mobile sections */
+  .cm-section-depth {
+    position: relative;
+    overflow-x: clip;
+  }
+
+  .cm-aura-orb {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 999px;
+    background: radial-gradient(
+      circle at center,
+      var(--cm-aura-copper) 0%,
+      transparent 72%
+    );
+    z-index: 0;
+  }
+
+  /* Weightless floating translucent card (no stacked blur cost on dense rows) */
+  .cm-float-card {
+    background: var(--cm-glass-card-soft);
+    border: 1px solid var(--cm-glass-border);
+    box-shadow: var(--cm-glass-rim), var(--cm-shadow-float);
+  }
+
+  /* Selective true glassmorphism for focal foreground cards only */
+  .cm-glass-surface {
+    background: var(--cm-glass-card);
+    border: 1px solid var(--cm-glass-border);
+    box-shadow: var(--cm-glass-rim), var(--cm-shadow-float);
+    -webkit-backdrop-filter: var(--cm-glass-blur);
+    backdrop-filter: var(--cm-glass-blur);
+  }
+
+  .cm-glass-surface--lit {
+    background: var(--cm-glass-card-strong);
+    border-color: var(--cm-glass-border-lit);
+    box-shadow: var(--cm-glass-rim-lit), var(--cm-shadow-float-lit);
+    -webkit-backdrop-filter: var(--cm-glass-blur);
+    backdrop-filter: var(--cm-glass-blur);
+  }
+
+  /* Kinetic typography split wrapper keeps natural baseline wrapping */
+  .cm-split-heading {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.24em;
+    row-gap: 0.04em;
+    align-items: baseline;
+  }
+
+  .cm-split-mask {
+    display: inline-block;
+    overflow: hidden;
+    padding-block: 0.05em 0.1em;
+    margin-block: -0.05em -0.1em;
+  }
+
+  .cm-split-word {
+    display: inline-block;
+  }
+
+  /* Subtle decorative pause toggle row inside MobileSheet */
+  .cm-pause-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 2.85rem;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--cm-glass-border);
+    border-radius: var(--m-radius-sm, 0.55rem);
+    background: var(--cm-glass-card-soft);
+    box-shadow: var(--cm-glass-rim);
+    color: var(--ink);
+    font-family: var(--m-font-sans);
+    font-size: var(--m-ui, 0.8125rem);
+    font-weight: 500;
+    text-align: left;
+    touch-action: manipulation;
+    transition:
+      transform var(--cm-dur-micro) var(--cm-ease-snappy),
+      border-color var(--cm-dur-micro) var(--cm-ease-snappy);
+  }
+
+  .cm-pause-row:active {
+    transform: scale(0.98);
+    border-color: var(--accent);
+  }
+
+  .cm-pause-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--cm-glass-border);
+    background: var(--canvas);
+    font-family: var(--m-font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* WCAG 2.2.2 Decorative Motion Pause Channel */
+  html[data-motion-paused="true"] [data-decorative-motion],
+  html[data-motion-paused="true"] [data-decorative-motion] * {
+    animation-play-state: paused !important;
+  }
+
+  /* Low-cost fallbacks for in-app WebViews, missing backdrop-filter, reduced transparency */
+  html.is-inapp .cm-glass-surface,
+  html.is-inapp .cm-glass-surface--lit {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .cm-glass-surface,
+    .cm-glass-surface--lit,
+    .cm-float-card {
+      background: var(--surface);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .cm-glass-surface,
+    .cm-glass-surface--lit,
+    .cm-float-card {
+      background: var(--surface);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cm-pause-row {
+      transition: none;
+    }
+  }
+}

@@ -85,7 +85,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   // route's default theme when the visitor has never picked one.
   useLayoutEffect(() => {
     if (readStoredTheme()) return;
-    const next: Theme = isAdminPath(pathname) ? "dark" : "light";
+    const isMobileCinematic =
+      typeof window !== "undefined" &&
+      window.matchMedia("(max-width: 768px)").matches;
+    const next: Theme =
+      isAdminPath(pathname) || isMobileCinematic ? "dark" : "light";
     if (readTheme() === next) return;
     const root = document.documentElement;
     root.classList.toggle("light", next === "light");

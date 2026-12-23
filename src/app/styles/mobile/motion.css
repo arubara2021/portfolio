@@ -651,3 +651,16 @@ html.theme-vt .m-command-pill-glass {
     animation: 140ms ease both page-fade !important;
   }
 }
+
+/* Mobile-only cinematic polish & reduced-motion guard (<= 768px) */
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .cm-split-word {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cm-aura-orb,
+  [data-decorative-motion] {
+    animation: none !important;
+  }
+}

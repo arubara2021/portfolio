@@ -34,6 +34,15 @@ function triggerDeckHaptic() {
   }
 }
 
+const DECK_SPRING = {
+  type: "spring" as const,
+  stiffness: 260,
+  damping: 32,
+  mass: 0.9,
+  restDelta: 0.5,
+  restSpeed: 10,
+};
+
 function DeckCard({
   card,
   index,
@@ -53,26 +62,54 @@ function DeckCard({
   const centerX = -index * stride;
   const range = Math.max(180, stride);
 
+  // Cinematic 3D coverflow depth curve driven smoothly by dragX
   const scale = useTransform(
     dragX,
     [centerX - range, centerX, centerX + range],
-    [0.94, 1, 0.94],
+    [0.92, 1, 0.92],
   );
   const opacity = useTransform(
     dragX,
     [centerX - range, centerX, centerX + range],
-    [0.62, 1, 0.62],
+    [0.54, 1, 0.54],
   );
-  const rotate = useTransform(
+  const y = useTransform(
     dragX,
     [centerX - range, centerX, centerX + range],
-    [-2.4, 0, 2.4],
+    [10, 0, 10],
+  );
+  const rotateY = useTransform(
+    dragX,
+    [centerX - range, centerX, centerX + range],
+    [-8, 0, 8],
+  );
+  // Subtle counter-parallax inside the artwork viewport window
+  const stageX = useTransform(
+    dragX,
+    [centerX - range, centerX, centerX + range],
+    [-22, 0, 22],
+  );
+  const stageScale = useTransform(
+    dragX,
+    [centerX - range, centerX, centerX + range],
+    [1.06, 1, 1.06],
   );
 
   return (
     <motion.div
       className="flex flex-[0_0_calc(100%-1.5rem)] min-w-0"
-      style={reduce ? undefined : { scale, opacity, rotate }}
+      style={
+        reduce
+          ? undefined
+          : {
+              scale,
+              opacity,
+              y,
+              rotateY,
+              transformPerspective: 1100,
+              transformOrigin: "center center",
+            }
+      }
     >
       <Link
         href={`/projects/${project.slug}`}
@@ -83,12 +120,19 @@ function DeckCard({
         tabIndex={active ? 0 : -1}
         className={`m-deck-card w-full flex-1 ${active ? "is-active" : ""}`.trim()}
       >
-        <div>
-          <MobileProjectLoop slug={project.slug} variant="deck" active={active} />
+        <div className="m-deck-stage">
+          <motion.div
+            className="w-full"
+            style={reduce ? undefined : { x: stageX, scale: stageScale }}
+          >
+            <MobileProjectLoop slug={project.slug} variant="deck" active={active} />
+          </motion.div>
+        </div>
 
-          <div className="m-eyebrow mt-3.5">
-            <span>{project.index}</span>
-            <span aria-hidden="true">/</span>
+        <div className="m-deck-body">
+          <div className="m-deck-kicker">
+            <span className="m-mono-num text-accent">{project.index}</span>
+            <span className="m-deck-kicker-rule" aria-hidden="true" />
             <span>{project.category}</span>
           </div>
 
@@ -97,34 +141,35 @@ function DeckCard({
             share="m-text-morph"
             default="none"
           >
-            <h3 className="m-deck-card-title mt-1.5">{project.name}</h3>
+            <h3 className="m-deck-card-title">{project.name}</h3>
           </ViewTransition>
 
-          <p className="mt-2 text-sm leading-relaxed text-muted">
-            {card.summary}
-          </p>
+          <p className="m-deck-summary">{card.summary}</p>
+
+          <ViewTransition
+            name={`m-project-plate-${project.slug}`}
+            share="m-plate-morph"
+            default="none"
+          >
+            <ul className="m-deck-specs" aria-label="System highlights">
+              {card.facts.map((fact) => (
+                <li key={fact} className="m-deck-spec-row">
+                  <span className="m-deck-spec-dot" aria-hidden="true" />
+                  <span>{fact}</span>
+                </li>
+              ))}
+            </ul>
+          </ViewTransition>
         </div>
 
-        <ViewTransition
-          name={`m-project-plate-${project.slug}`}
-          share="m-plate-morph"
-          default="none"
-        >
-          <div className="m-deck-facts">
-            {card.facts.map((fact) => (
-              <span key={fact} className="m-fact-pill">
-                {fact}
-              </span>
-            ))}
-          </div>
-        </ViewTransition>
-
-        <div className="flex items-center justify-between border-t border-line pt-3 text-xs font-medium text-ink">
-          <span className="inline-flex items-center gap-1.5 text-accent">
+        <div className="m-deck-cta">
+          <span className="inline-flex items-center gap-1.5">
             <span>Open case study</span>
             <LinkSpinnerBadge />
           </span>
-          <ArrowRightIcon className="size-3.5 text-accent" />
+          <span className="m-deck-cta-disc" aria-hidden="true">
+            <ArrowRightIcon className="size-3.5" />
+          </span>
         </div>
       </Link>
     </motion.div>
@@ -132,10 +177,10 @@ function DeckCard({
 }
 
 /**
- * Physics-driven horizontal swipe deck for Featured Systems on Mobile "/":
- * - Real-time drag-coupled scale, rotation, and opacity via MotionValues
- * - Velocity-aware spring settling & rubber-band edge resistance
- * - Arrow-key stepping, live slide announcements, and inert offscreen slides
+ * Cinema-grade physics-driven horizontal swipe deck for Featured Systems:
+ * - Zero teleport bug: stride ResizeObserver is decoupled from activeIndex springs
+ * - Interruptible velocity-carrying spring settling with rubber-band edges
+ * - Subtle 3D perspective rotateY tilt, depth scale/y, and inner stage counter-parallax
  */
 export function MobileWorkDeck({
   cards,
@@ -145,6 +190,9 @@ export function MobileWorkDeck({
   const [activeIndex, setActiveIndex] = useState(0);
   const [stride, setStride] = useState(320);
   const trackRef = useRef<HTMLDivElement>(null);
+  const activeIndexRef = useRef(0);
+  const springCtrlRef = useRef<ReturnType<typeof animate> | null>(null);
+  const pendingVelocityRef = useRef<number | undefined>(undefined);
   const lastDragEndedAtRef = useRef(0);
   const dragMovedRef = useRef(false);
   const reduce = useHydrationSafeReducedMotion();
@@ -157,6 +205,10 @@ export function MobileWorkDeck({
     [count],
   );
 
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
   const measureOffset = useCallback((index: number) => {
     const track = trackRef.current;
     if (!track) return 0;
@@ -165,6 +217,7 @@ export function MobileWorkDeck({
     return -child.offsetLeft;
   }, []);
 
+  // Measure stride ONLY on mount/resize — never teleport dragX on activeIndex change!
   useEffect(() => {
     const track = trackRef.current;
     if (!track) return;
@@ -177,7 +230,10 @@ export function MobileWorkDeck({
       } else if (first) {
         setStride(Math.max(180, first.offsetWidth));
       }
-      dragX.set(measureOffset(activeIndex));
+      // Only align directly on viewport resize when no active spring is gliding
+      if (!springCtrlRef.current) {
+        dragX.set(measureOffset(activeIndexRef.current));
+      }
     };
 
     updateStride();
@@ -189,27 +245,48 @@ export function MobileWorkDeck({
     const ro = new ResizeObserver(updateStride);
     ro.observe(track);
     return () => ro.disconnect();
-  }, [activeIndex, dragX, measureOffset]);
+  }, [dragX, measureOffset]);
 
+  // Smoothly animate to the new slide carrying release velocity
   useEffect(() => {
     const targetX = measureOffset(activeIndex);
+    springCtrlRef.current?.stop();
+
     if (reduce) {
+      pendingVelocityRef.current = undefined;
       dragX.set(targetX);
       return;
     }
+
+    const velocity = pendingVelocityRef.current;
+    pendingVelocityRef.current = undefined;
+
     const ctrl = animate(dragX, targetX, {
-      type: "spring",
-      stiffness: 360,
-      damping: 30,
-      mass: 0.7,
+      ...DECK_SPRING,
+      ...(velocity !== undefined ? { velocity } : {}),
     });
-    return () => ctrl.stop();
+    springCtrlRef.current = ctrl;
+    ctrl.then(() => {
+      if (springCtrlRef.current === ctrl) {
+        springCtrlRef.current = null;
+      }
+    });
+
+    return () => {
+      ctrl.stop();
+      if (springCtrlRef.current === ctrl) {
+        springCtrlRef.current = null;
+      }
+    };
   }, [activeIndex, dragX, measureOffset, reduce]);
 
-  const step = (delta: number) => {
+  const step = (delta: number, velocity?: number) => {
     setActiveIndex((prev) => {
       const next = clampIndex(prev + delta);
-      if (next !== prev) triggerDeckHaptic();
+      if (next !== prev) {
+        pendingVelocityRef.current = velocity;
+        triggerDeckHaptic();
+      }
       return next;
     });
   };
@@ -218,20 +295,25 @@ export function MobileWorkDeck({
     axis: "x",
     canStepPrev: activeIndex > 0,
     canStepNext: activeIndex < count - 1,
-    distanceThreshold: 40,
+    distanceThreshold: 36,
     onDragProgress: (offsetPx) => {
+      // Immediately interrupt any in-flight spring so card sticks 1:1 to finger
+      if (springCtrlRef.current) {
+        springCtrlRef.current.stop();
+        springCtrlRef.current = null;
+      }
       if (Math.abs(offsetPx) > 6) dragMovedRef.current = true;
       dragX.set(measureOffset(activeIndex) + offsetPx);
     },
-    onSwipePrev: () => {
+    onSwipePrev: (velocity) => {
       lastDragEndedAtRef.current = performance.now();
       dragMovedRef.current = false;
-      step(-1);
+      step(-1, velocity);
     },
-    onSwipeNext: () => {
+    onSwipeNext: (velocity) => {
       lastDragEndedAtRef.current = performance.now();
       dragMovedRef.current = false;
-      step(1);
+      step(1, velocity);
     },
     onCancel: () => {
       if (dragMovedRef.current) {
@@ -239,14 +321,12 @@ export function MobileWorkDeck({
         dragMovedRef.current = false;
       }
       const targetX = measureOffset(activeIndex);
+      springCtrlRef.current?.stop();
       if (reduce) {
         dragX.set(targetX);
       } else {
-        animate(dragX, targetX, {
-          type: "spring",
-          stiffness: 380,
-          damping: 32,
-        });
+        const ctrl = animate(dragX, targetX, DECK_SPRING);
+        springCtrlRef.current = ctrl;
       }
     },
   });

@@ -13,6 +13,8 @@ import {
   MobileHairlineDraw,
   MobileRollLink,
 } from "@/components/mobile/motion/MobileMotion";
+import { AccessibleSplitHeading } from "@/components/mobile/motion/AccessibleSplitHeading";
+import { CinematicStaggerGroup } from "@/components/mobile/motion/CinematicPrimitives";
 import { pageEnter, pageExit } from "@/lib/view-transitions";
 
 export function MobileCaseStudy({
@@ -100,9 +102,12 @@ export function MobileCaseStudy({
                   <span className="m-eyebrow-mark" aria-hidden="true" />
                   <span>Problem</span>
                 </p>
-                <h2 className="m-section-title mt-1.5">
-                  The failure mode worth designing around.
-                </h2>
+                <AccessibleSplitHeading
+                  as="h2"
+                  mode="scroll"
+                  text="The failure mode worth designing around."
+                  className="m-section-title mt-1.5"
+                />
                 <p className="mt-3 text-base leading-relaxed text-ink">
                   {project.problem}
                 </p>
@@ -118,19 +123,20 @@ export function MobileCaseStudy({
                   <span className="m-eyebrow-mark" aria-hidden="true" />
                   <span>Architecture</span>
                 </p>
-                <h2 className="m-section-title mt-1.5">
-                  How the system is put together.
-                </h2>
+                <AccessibleSplitHeading
+                  as="h2"
+                  mode="scroll"
+                  text="How the system is put together."
+                  className="m-section-title mt-1.5"
+                />
               </MobileCurtainReveal>
 
-              <div className="space-y-3">
+              <CinematicStaggerGroup className="space-y-3" stagger="medium">
                 {project.approach.map((step, idx) => (
-                  <MobileCurtainReveal
+                  <div
                     key={step.title}
-                    delay={Math.min(idx, 3) * 0.035}
-                    variant="frame"
+                    className="m-surface-card cm-float-card rounded-xl border border-line bg-surface p-4"
                   >
-                    <div className="m-surface-card rounded-xl border border-line bg-surface p-4">
                       <p className="font-display text-sm font-semibold text-ink">
                         <span className="m-mono-num mr-2 text-xs font-normal text-accent">
                           {String(idx + 1).padStart(2, "0")}
@@ -140,10 +146,9 @@ export function MobileCaseStudy({
                       <p className="mt-1.5 text-sm leading-relaxed text-muted">
                         {step.body}
                       </p>
-                    </div>
-                  </MobileCurtainReveal>
+                  </div>
                 ))}
-              </div>
+              </CinematicStaggerGroup>
 
               {project.diagram ? (
                 <ViewTransition
@@ -220,9 +225,12 @@ export function MobileCaseStudy({
                       <span className="m-eyebrow-mark" aria-hidden="true" />
                       <span>Decisions</span>
                     </p>
-                    <h2 className="m-section-title mt-1.5">
-                      Choices that keep behavior legible.
-                    </h2>
+                    <AccessibleSplitHeading
+                      as="h2"
+                      mode="scroll"
+                      text="Choices that keep behavior legible."
+                      className="m-section-title mt-1.5"
+                    />
                   </MobileCurtainReveal>
 
                   {project.decisions.map((decision, idx) => (
@@ -254,9 +262,12 @@ export function MobileCaseStudy({
                       <span className="m-eyebrow-mark" aria-hidden="true" />
                       <span>{project.evidenceLabel ?? "Evidence"}</span>
                     </p>
-                    <h2 className="m-section-title mt-1.5">
-                      What the system can show.
-                    </h2>
+                    <AccessibleSplitHeading
+                      as="h2"
+                      mode="scroll"
+                      text="What the system can show."
+                      className="m-section-title mt-1.5"
+                    />
                   </MobileCurtainReveal>
 
                   <MobileCurtainReveal variant="evidence">
