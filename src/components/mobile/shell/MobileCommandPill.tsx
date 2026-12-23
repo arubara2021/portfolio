@@ -188,7 +188,7 @@ export function MobileCommandPill() {
         <motion.nav
           className={`m-command-pill ${compact && !sheetOpen && !reduce ? "is-compact" : ""}`.trim()}
           aria-label="Mobile quick navigation"
-          initial={reduce ? false : { opacity: 0, y: 12, scale: 0.96 }}
+          initial={reduce ? false : { opacity: 0, y: 12 }}
           animate={{
             opacity: 1,
             y: compact && !sheetOpen && !reduce ? 6 : 0,
