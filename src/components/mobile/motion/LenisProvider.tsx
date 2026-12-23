@@ -5,6 +5,7 @@ import React, {
   useCallback,
   useContext,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from "react";
@@ -32,7 +33,6 @@ export interface LenisContextType {
   ) => void;
   lockScroll: () => void;
   unlockScroll: () => void;
-  isLocked: boolean;
 }
 
 const DEFAULT_CONTEXT: LenisContextType = {
@@ -49,7 +49,6 @@ const DEFAULT_CONTEXT: LenisContextType = {
   },
   lockScroll: () => {},
   unlockScroll: () => {},
-  isLocked: false,
 };
 
 const LenisContext = createContext<LenisContextType | null>(null);
@@ -60,20 +59,14 @@ let globalActiveLenisController: Lenis | null = null;
 function InnerLenisProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [lenisInstance, setLenisInstance] = useState<Lenis | null>(null);
-  const [isLocked, setIsLocked] = useState(false);
 
   const lockCountRef = useRef(0);
-  const isLockedRef = useRef(false);
   const previousOverflowRef = useRef("");
   const previousPaddingRightRef = useRef("");
   const lenisRef = useRef<Lenis | null>(null);
   const tickerCbRef = useRef<((time: number) => void) | null>(null);
   const changedLagSmoothingRef = useRef(false);
   const prevPathnameRef = useRef<string | null>(null);
-
-  useEffect(() => {
-    isLockedRef.current = isLocked;
-  }, [isLocked]);
 
   // Symmetric lifecycle: active ONLY on <= 768px with prefers-reduced-motion: no-preference
   useEffect(() => {
@@ -131,7 +124,7 @@ function InnerLenisProvider({ children }: { children: React.ReactNode }) {
       setLenisInstance(instance);
 
       // Preserve lock state across reinitializations (e.g. reduced-motion toggles)
-      if (lockCountRef.current > 0 || isLockedRef.current) {
+      if (lockCountRef.current > 0) {
         instance.stop();
       }
 
@@ -272,7 +265,6 @@ function InnerLenisProvider({ children }: { children: React.ReactNode }) {
 
       document.body.style.overflow = "hidden";
       lenisRef.current?.stop();
-      setIsLocked(true);
     }
     lockCountRef.current += 1;
   }, []);
@@ -285,20 +277,21 @@ function InnerLenisProvider({ children }: { children: React.ReactNode }) {
       document.body.style.overflow = previousOverflowRef.current;
       document.body.style.paddingRight = previousPaddingRightRef.current;
       lenisRef.current?.start();
-      setIsLocked(false);
     }
   }, []);
 
+  const contextValue = useMemo<LenisContextType>(
+    () => ({
+      lenis: lenisInstance,
+      scrollTo,
+      lockScroll,
+      unlockScroll,
+    }),
+    [lenisInstance, scrollTo, lockScroll, unlockScroll],
+  );
+
   return (
-    <LenisContext.Provider
-      value={{
-        lenis: lenisInstance,
-        scrollTo,
-        lockScroll,
-        unlockScroll,
-        isLocked,
-      }}
-    >
+    <LenisContext.Provider value={contextValue}>
       {children}
     </LenisContext.Provider>
   );

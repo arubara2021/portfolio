@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useOptimistic, useRef, useState, useTransition } from "react";
+import { useEffect, useOptimistic, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { motion } from "motion/react";
 import { useHydrationSafeReducedMotion } from "@/lib/mobile/useHydrationSafeReducedMotion";
 import {
@@ -28,6 +28,26 @@ import { useLiquidSheen } from "@/lib/useLiquidSheen";
 import { useLenisContext } from "@/components/mobile/motion/LenisProvider";
 import { useDecorativeMotionPause } from "@/components/mobile/motion/DecorativePauseContext";
 import { MotionTokens } from "@/lib/motion/tokens";
+
+const TABLET_QUERY = "(min-width: 769px)";
+
+function subscribeTabletQuery(callback: () => void) {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return () => {};
+  }
+  const mq = window.matchMedia(TABLET_QUERY);
+  mq.addEventListener("change", callback);
+  return () => mq.removeEventListener("change", callback);
+}
+
+function getTabletSnapshot() {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  return window.matchMedia(TABLET_QUERY).matches;
+}
+
+const getTabletServerSnapshot = () => false;
 
 const PILL_ITEMS = [
   { href: "/", label: "Cover", Icon: HomeIcon },
@@ -76,6 +96,11 @@ export function MobileCommandPill() {
   const reduce = useHydrationSafeReducedMotion();
   const { scrollTo } = useLenisContext();
   const { isPaused, togglePause } = useDecorativeMotionPause();
+  const isTablet = useSyncExternalStore(
+    subscribeTabletQuery,
+    getTabletSnapshot,
+    getTabletServerSnapshot,
+  );
   const { sheenStyle, sheenHandlers } = useLiquidSheen(98);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [compact, setCompact] = useState(false);
@@ -89,20 +114,26 @@ export function MobileCommandPill() {
   const lastScrollYRef = useRef(0);
   const pillRef = useRef<HTMLElement | null>(null);
 
-  // Scroll-adaptive dock: compacts smoothly when reading downward, restores on upward scroll
+  // rAF-throttled scroll-adaptive dock (pure translateY, zero backdrop blur scale thrash)
   useEffect(() => {
+    let ticking = false;
     const onScroll = () => {
-      const y = window.scrollY;
-      const delta = y - lastScrollYRef.current;
-      const atEdge = y < 90 || y + window.innerHeight > document.documentElement.scrollHeight - 100;
-      if (atEdge) {
-        setCompact(false);
-      } else if (delta > 8 && y > 120) {
-        setCompact(true);
-      } else if (delta < -6) {
-        setCompact(false);
-      }
-      lastScrollYRef.current = y;
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        const y = window.scrollY;
+        const delta = y - lastScrollYRef.current;
+        const atEdge = y < 90 || y + window.innerHeight > document.documentElement.scrollHeight - 100;
+        if (atEdge) {
+          setCompact((prev) => (prev ? false : prev));
+        } else if (delta > 12 && y > 140) {
+          setCompact((prev) => (prev ? prev : true));
+        } else if (delta < -10) {
+          setCompact((prev) => (prev ? false : prev));
+        }
+        lastScrollYRef.current = y;
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -141,15 +172,17 @@ export function MobileCommandPill() {
 
   return (
     <>
-      <LiquidGlassFilter
-        id="lg-dock-mobile"
-        targetRef={pillRef}
-        bezel={15}
-        scale={-22}
-        chroma={0.01}
-        minWidth={220}
-        minHeight={46}
-      />
+      {isTablet ? (
+        <LiquidGlassFilter
+          id="lg-dock-mobile"
+          targetRef={pillRef}
+          bezel={15}
+          scale={-22}
+          chroma={0.01}
+          minWidth={220}
+          minHeight={46}
+        />
+      ) : null}
       <div className="m-command-scrim" aria-hidden="true" />
       <div className="m-command-pill-wrap">
         <motion.nav
@@ -158,13 +191,14 @@ export function MobileCommandPill() {
           initial={reduce ? false : { opacity: 0, y: 12, scale: 0.96 }}
           animate={{
             opacity: 1,
-            y: compact && !sheetOpen && !reduce ? 3 : 0,
-            scale: compact && !sheetOpen && !reduce ? 0.92 : 1,
+            y: compact && !sheetOpen && !reduce ? 6 : 0,
           }}
           transition={
-            reduce ? { duration: 0.12 } : { ...MOBILE_SPRING_SNAPPY }
+            reduce
+              ? { duration: 0.1 }
+              : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
           }
-          {...sheenHandlers}
+          {...(isTablet ? sheenHandlers : {})}
         >
           {/* Childless optical surface so backdrop refraction never samples the pill's own tabs. */}
           <span
@@ -172,7 +206,7 @@ export function MobileCommandPill() {
             className="m-command-pill-glass"
             aria-hidden="true"
           />
-          {!reduce ? (
+          {isTablet && !reduce ? (
             <motion.span
               className="lg-sheen"
               aria-hidden="true"
@@ -247,75 +281,68 @@ export function MobileCommandPill() {
           {SHEET_ITEMS.map(({ href, title, sub, Icon }) => {
             const active = isActiveRoute(pathname, href);
             return (
-              <Link
-                key={href}
-                href={href}
-                onClick={() => setSheetOpen(false)}
-                className={`m-sheet-nav-link ${active ? "is-active" : ""}`.trim()}
-                transitionTypes={href === "/" ? ["nav-back"] : ["nav-forward"]}
-              >
-                <span className="m-sheet-nav-main">
-                  <Icon className="size-[1.15rem] text-accent" />
-                  <span>
-                    <span className="m-sheet-nav-title">{title}</span>
-                    <span className="m-sheet-nav-sub">{sub}</span>
+              <div key={href} className="m-sheet-nav-item">
+                <Link
+                  href={href}
+                  onClick={() => setSheetOpen(false)}
+                  className={`m-sheet-nav-link ${active ? "is-active" : ""}`.trim()}
+                  transitionTypes={href === "/" ? ["nav-back"] : ["nav-forward"]}
+                >
+                  <span className="m-sheet-nav-main">
+                    <span className="m-sheet-nav-icon-tile" aria-hidden="true">
+                      <Icon className="size-[1.05rem]" />
+                    </span>
+                    <span className="min-w-0">
+                      <span className="m-sheet-nav-title">{title}</span>
+                      <span className="m-sheet-nav-sub">{sub}</span>
+                    </span>
                   </span>
-                </span>
-                <ArrowUpRightIcon className="size-4 text-muted" />
-              </Link>
+                  <span className="m-sheet-nav-arrow" aria-hidden="true">
+                    <ArrowUpRightIcon className="size-3.5" />
+                  </span>
+                </Link>
+              </div>
             );
           })}
 
-          <a
-            href="#contact"
-            onClick={(event) => {
-              event.preventDefault();
-              contactPendingRef.current = true;
-              setSheetOpen(false);
-            }}
-            className="m-sheet-nav-link"
-          >
-            <span className="m-sheet-nav-main">
-              <ContactIcon className="size-[1.15rem] text-accent" />
-              <span>
-                <span className="m-sheet-nav-title">Contact</span>
-                <span className="m-sheet-nav-sub">
-                  05 · Direct channel &amp; socials
+          <div className="m-sheet-nav-item">
+            <a
+              href="#contact"
+              onClick={(event) => {
+                event.preventDefault();
+                contactPendingRef.current = true;
+                setSheetOpen(false);
+              }}
+              className="m-sheet-nav-link"
+            >
+              <span className="m-sheet-nav-main">
+                <span className="m-sheet-nav-icon-tile" aria-hidden="true">
+                  <ContactIcon className="size-[1.05rem]" />
+                </span>
+                <span className="min-w-0">
+                  <span className="m-sheet-nav-title">Contact</span>
+                  <span className="m-sheet-nav-sub">
+                    05 · Direct channel &amp; socials
+                  </span>
                 </span>
               </span>
-            </span>
-            <ArrowUpRightIcon className="size-4 text-muted" />
-          </a>
+              <span className="m-sheet-nav-arrow" aria-hidden="true">
+                <ArrowUpRightIcon className="size-3.5" />
+              </span>
+            </a>
+          </div>
         </div>
 
-        <div className="mt-4 border-t border-line pt-3.5">
-          <p className="m-eyebrow">
-            <span className="m-eyebrow-mark" aria-hidden="true" />
-            <span>Direct channel</span>
-          </p>
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div className="m-sheet-footer-block">
+          <div className="m-sheet-direct-bar">
             <a
               href={`mailto:${siteConfig.email}`}
-              className="m-mono-num inline-flex min-h-11 max-w-full items-center text-xs text-ink underline decoration-accent/50 underline-offset-4 [overflow-wrap:anywhere]"
+              className="m-sheet-direct-email"
             >
-              {siteConfig.email}
+              <span className="m-sheet-direct-label">Direct channel</span>
+              <span className="m-sheet-direct-addr">{siteConfig.email}</span>
             </a>
             <CopyEmailButton email={siteConfig.email} compact />
-          </div>
-
-          <div className="mt-3">
-            <button
-              type="button"
-              onClick={togglePause}
-              aria-pressed={isPaused}
-              aria-label={isPaused ? "Resume decorative motion" : "Pause decorative motion"}
-              className="cm-pause-row"
-            >
-              <span>Decorative motion</span>
-              <span className="cm-pause-badge">
-                {isPaused ? "Paused" : "On"}
-              </span>
-            </button>
           </div>
 
           <div className="m-sheet-social-row">
@@ -331,10 +358,34 @@ export function MobileCommandPill() {
                   <SocialIcon icon={social.icon} />
                   <span>{social.label}</span>
                 </span>
-                <ArrowUpRightIcon className="size-3.5 text-muted" />
+                <ArrowUpRightIcon className="size-3 text-muted" />
               </a>
             ))}
           </div>
+
+          <button
+            type="button"
+            onClick={togglePause}
+            role="switch"
+            aria-checked={!isPaused}
+            aria-label={
+              isPaused ? "Resume decorative motion" : "Pause decorative motion"
+            }
+            className="m-sheet-switch-row"
+          >
+            <span className="m-sheet-switch-text">
+              <span className="m-sheet-switch-title">Decorative motion</span>
+              <span className="m-sheet-switch-sub">
+                {isPaused ? "Ambient effects paused" : "Ambient effects active"}
+              </span>
+            </span>
+            <span
+              className={`m-sheet-switch-track ${!isPaused ? "is-on" : ""}`.trim()}
+              aria-hidden="true"
+            >
+              <span className="m-sheet-switch-thumb" />
+            </span>
+          </button>
         </div>
       </MobileSheet>
     </>

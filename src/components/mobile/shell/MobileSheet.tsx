@@ -16,9 +16,8 @@ import {
   useTransform,
 } from "motion/react";
 import { useHydrationSafeReducedMotion } from "@/lib/mobile/useHydrationSafeReducedMotion";
+import { X } from "lucide-react";
 import { useSwipeGesture } from "@/lib/mobile/useSwipeGesture";
-import { MOBILE_SPRING_SHEET } from "@/lib/mobile/motionPresets";
-import { LiquidGlassFilter } from "@/components/site/LiquidGlassFilter";
 import { useLenisContext } from "@/components/mobile/motion/LenisProvider";
 
 const emptySubscribe = () => () => {};
@@ -65,7 +64,6 @@ export function MobileSheet({
   const dragY = useMotionValue(0);
   const backdropOpacity = useTransform(dragY, [0, 280], [1, 0.15]);
   const panelRef = useRef<HTMLElement>(null);
-  const sheetGlassRef = useRef<HTMLDivElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -252,15 +250,19 @@ export function MobileSheet({
             <motion.div
               key="m-sheet-backdrop"
               data-m-sheet-root=""
-              className="m-sheet-backdrop"
-              style={reduce ? undefined : { opacity: backdropOpacity }}
+              style={{ position: "fixed", inset: 0, zIndex: 100 }}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: reduce ? 0.1 : 0.2, ease: "easeOut" }}
-              onClick={() => onCloseRef.current()}
+              transition={{ duration: reduce ? 0.1 : 0.2, ease: [0.22, 1, 0.36, 1] }}
               aria-hidden="true"
-            />,
+            >
+              <motion.div
+                className="m-sheet-backdrop"
+                style={reduce ? undefined : { opacity: backdropOpacity }}
+                onClick={() => onCloseRef.current()}
+              />
+            </motion.div>,
             <motion.section
               key="m-sheet-panel"
               data-m-sheet-root=""
@@ -269,29 +271,19 @@ export function MobileSheet({
               aria-modal="true"
               aria-labelledby={titleId}
               tabIndex={-1}
+              data-lenis-prevent=""
               className="m-sheet-panel"
               style={{ y: dragY }}
               initial={reduce ? { opacity: 0 } : { y: "100%" }}
               animate={reduce ? { opacity: 1 } : { y: 0 }}
               exit={reduce ? { opacity: 0 } : { y: "102%" }}
-              transition={reduce ? { duration: 0.12 } : MOBILE_SPRING_SHEET}
+              transition={
+                reduce
+                  ? { duration: 0.12 }
+                  : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
+              }
             >
-              <LiquidGlassFilter
-                id="lg-sheet"
-                targetRef={sheetGlassRef}
-                bezel={20}
-                borderRadius={23}
-                scale={-24}
-                chroma={0.014}
-                minWidth={320}
-                minHeight={220}
-              />
-              {/* Childless optical surface: real refraction under the sheet content. */}
-              <div
-                ref={sheetGlassRef}
-                className="m-sheet-panel-glass"
-                aria-hidden="true"
-              />
+              <div className="m-sheet-panel-glass" aria-hidden="true" />
               <div className="m-sheet-grab-zone" {...swipeHandlers}>
                 <span className="m-sheet-handle" aria-hidden="true" />
                 <div className="m-sheet-header">
@@ -316,12 +308,12 @@ export function MobileSheet({
                     className="m-sheet-close"
                     aria-label={`Close ${title}`}
                   >
-                    Close
+                    <X className="size-4" strokeWidth={2.2} aria-hidden="true" />
                   </button>
                 </div>
               </div>
 
-              <div className="m-sheet-body">{children}</div>
+              <div className="m-sheet-body" data-lenis-prevent="">{children}</div>
             </motion.section>,
           ]
         : null}
