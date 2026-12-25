@@ -210,7 +210,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  min-height: 2.3rem;
+  min-height: 2.75rem;
   padding: 0 0.68rem;
   border: 1px solid var(--line);
   border-radius: 999px;
@@ -1401,6 +1401,14 @@
   transform: scale(0.95);
   border-color: var(--accent);
   background: var(--accent-wash);
+}
+
+/* Playbook planes: let an odd final stage span the row instead of
+   leaving an empty cell in the 2-column mobile grid. */
+@media (max-width: 599px) {
+  .m-node-grid--playbook .m-node-btn:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Tablet layout use of the capped 42rem column */

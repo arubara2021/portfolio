@@ -173,6 +173,20 @@
   color: var(--muted);
 }
 
+/* Playbook guardrails: 8 targets -> 4x2 on wide desktop, 2x4 below
+   (avoids the orphaned final cell of the default 3-column evidence grid). */
+@media (min-width: 1200px) {
+  .playbook-case .evidence-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+  .playbook-case .evidence-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 /* CodeGuardian verification flow */
 
 .verification-flow {

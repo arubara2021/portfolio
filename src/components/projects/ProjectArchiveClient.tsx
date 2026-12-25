@@ -140,7 +140,7 @@ export function ProjectArchiveClient({
           {visible.map((project, idx) => {
             const isHovered = hoveredSlug === project.slug;
             const isStageActive = activeProject?.slug === project.slug;
-            const stackPreview = project.stack.slice(0, 4);
+            const stackPreview = project.stack.slice(0, 3);
 
             return (
               <ViewTransition key={project.slug}>
@@ -149,6 +149,7 @@ export function ProjectArchiveClient({
                   transitionTypes={["nav-forward"]}
                   className={cn(
                     "cinema-index-row",
+                    project.name.length >= 20 && "is-long-name",
                     (isHovered || (!hoveredSlug && isStageActive)) && "is-previewed",
                     isHovered && "is-active",
                   )}

@@ -7,9 +7,12 @@
     display: none !important;
   }
 
+  /* The mobile footer / contact block owns the fixed-pill clearance,
+     so main must not add its own bottom band (prevents dead space and
+     trailing scroll below the footer). */
   main#main {
-    min-height: 100svh;
-    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    min-height: 0;
+    padding-bottom: 0;
   }
 
   main#main:not(.landing-root):not(.m-landing) {
@@ -246,9 +249,9 @@
 }
 
 .m-main {
-  min-height: 100svh;
+  min-height: 0;
   min-width: 0;
-  padding-bottom: var(--m-pill-clearance);
+  padding-bottom: 0;
 }
 
 /* Editorial typography primitives — crisp sentence-case Geist (no ALL-CAPS mono) */

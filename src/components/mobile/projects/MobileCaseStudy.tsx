@@ -175,29 +175,74 @@ export function MobileCaseStudy({
               ) : null}
 
               {isPlaybook ? (
-                <div className="space-y-5 pt-2">
+                <div className="pt-2">
                   <MobileDiagramInspector mode="playbook" />
+                </div>
+              ) : null}
+            </div>
+          </section>
 
-                  <div className="grid grid-cols-1 gap-2.5">
+          {/* Playbook Guardrails & Architecture Decisions */}
+          {isPlaybook ? (
+            <>
+              <section className="m-section">
+                <div className="m-container">
+                  <MobileCurtainReveal variant="evidence">
+                    <p className="m-eyebrow">
+                      <span className="m-eyebrow-mark" aria-hidden="true" />
+                      <span>Guardrails</span>
+                    </p>
+                    <AccessibleSplitHeading
+                      as="h2"
+                      mode="scroll"
+                      text="Targets that are enforced, not aspirational."
+                      className="m-section-title mt-1.5"
+                    />
+                  </MobileCurtainReveal>
+
+                  <dl className="mt-4 grid grid-cols-1 gap-2.5">
                     {ragPlaybook.guardrails.map((g) => (
                       <div
                         key={g.label}
                         className="m-surface-card rounded-xl border border-line bg-surface p-4"
                       >
-                        <p className="font-display text-xl font-semibold text-accent">
+                        <dt className="font-display text-xl font-semibold text-accent">
                           {g.value}
-                        </p>
-                        <p className="mt-1 text-sm text-ink">{g.label}</p>
+                        </dt>
+                        <dd className="mt-1 text-sm text-ink">{g.label}</dd>
                       </div>
                     ))}
-                  </div>
+                  </dl>
+                  <p className="mt-3 text-xs leading-relaxed text-muted">
+                    Published target guardrails from the playbook. Ingestion and serving own
+                    the lookup, routing, retrieval, and claim-verification budgets; the
+                    control loop owns rollback time and the golden-set release gate.
+                  </p>
+                </div>
+              </section>
 
-                  <div className="space-y-2.5">
-                    {ragPlaybook.adrs.map((adr) => (
-                      <div
-                        key={adr.number}
-                        className="m-surface-card rounded-xl border border-line bg-surface p-4"
-                      >
+              <section className="m-section">
+                <div className="m-container space-y-3">
+                  <MobileCurtainReveal variant="evidence">
+                    <p className="m-eyebrow">
+                      <span className="m-eyebrow-mark" aria-hidden="true" />
+                      <span>Decisions</span>
+                    </p>
+                    <AccessibleSplitHeading
+                      as="h2"
+                      mode="scroll"
+                      text="Three architecture decisions."
+                      className="m-section-title mt-1.5"
+                    />
+                  </MobileCurtainReveal>
+
+                  {ragPlaybook.adrs.map((adr, idx) => (
+                    <MobileCurtainReveal
+                      key={adr.number}
+                      variant="frame"
+                      delay={Math.min(idx, 3) * 0.03}
+                    >
+                      <div className="m-surface-card rounded-xl border border-line bg-surface p-4">
                         <p className="m-mono-num text-[length:var(--text-micro,0.75rem)] font-medium text-accent">
                           {adr.number}
                         </p>
@@ -208,12 +253,19 @@ export function MobileCaseStudy({
                           {adr.decision}
                         </p>
                       </div>
-                    ))}
-                  </div>
+                    </MobileCurtainReveal>
+                  ))}
+
+                  <MobileRollLink
+                    href={ragPlaybook.github}
+                    external
+                    label="Open the playbook on GitHub"
+                    trailing={<ArrowUpRightIcon className="size-3.5" />}
+                  />
                 </div>
-              ) : null}
-            </div>
-          </section>
+              </section>
+            </>
+          ) : null}
 
           {/* Decisions & Evidence */}
           {!isPlaybook ? (
@@ -309,7 +361,7 @@ export function MobileCaseStudy({
                     <ArrowLeftIcon className="size-3" />
                     <span>Prev {prev.index}</span>
                   </span>
-                  <span className="mt-1.5 truncate font-display text-sm font-semibold">
+                  <span className="mt-1.5 font-display text-sm font-semibold leading-snug">
                     {prev.name}
                   </span>
                 </Link>
@@ -323,7 +375,7 @@ export function MobileCaseStudy({
                     <span>Next {next.index}</span>
                     <ArrowRightIcon className="size-3" />
                   </span>
-                  <span className="mt-1.5 w-full truncate font-display text-sm font-semibold">
+                  <span className="mt-1.5 w-full font-display text-sm font-semibold leading-snug">
                     {next.name}
                   </span>
                 </Link>

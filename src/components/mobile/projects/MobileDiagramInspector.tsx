@@ -170,7 +170,10 @@ export function MobileDiagramInspector({
       </p>
 
       {reduce ? (
-        <div className="m-node-grid" id="m-diagram-nodes">
+        <div
+          className={`m-node-grid${mode === "playbook" ? " m-node-grid--playbook" : ""}`}
+          id="m-diagram-nodes"
+        >
           {nodes.map((node, idx) => (
             <button
               key={node.id}
@@ -193,7 +196,7 @@ export function MobileDiagramInspector({
         <AnimatePresence mode="popLayout" initial={false}>
           <motion.div
             key={mode === "playbook" ? activePlaneIdx : mode}
-            className="m-node-grid"
+            className={`m-node-grid${mode === "playbook" ? " m-node-grid--playbook" : ""}`}
             id="m-diagram-nodes"
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}

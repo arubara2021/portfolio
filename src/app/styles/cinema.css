@@ -399,6 +399,25 @@ html.light .topo-grain {
   color: var(--faint);
 }
 
+/* Long titles shrink slightly so the meta label stays on the same line
+   (line-height matches the default title box to keep row heights equal). */
+@media (min-width: 1250px) {
+  .cinema-index-row.is-long-name .cinema-index-name {
+    font-size: clamp(1.55rem, 2.2vw, 2rem);
+    line-height: clamp(1.6275rem, 2.94vw, 2.4675rem);
+  }
+}
+
+/* Narrow two-column archive: stack the label under the title for every
+   row instead of letting some labels wrap and others stay inline. */
+@media (min-width: 1024px) and (max-width: 1249px) {
+  .cinema-index-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+  }
+}
+
 .cinema-index-summary {
   max-width: 58ch;
   margin: 0;
