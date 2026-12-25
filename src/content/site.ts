@@ -114,13 +114,13 @@ export const metrics = [
     context: "rag-engineering-playbook",
   },
   {
-    value: "08 Repos",
+    value: "09 Repos",
     label: "Open-Source AI & Systems Projects",
     context: "github.com/arubara2021",
   },
   {
     value: "SHA-256",
     label: "Hash-Chained Audit & Evidence Trails",
-    context: "CodeGuardian · CivicResolve",
+    context: "CodeGuardian · CivicResolve · Verity",
   },
 ] as const;

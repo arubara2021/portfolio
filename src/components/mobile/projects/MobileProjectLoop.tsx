@@ -25,11 +25,12 @@ const LOOP_META: Record<string, { label: string; cycle: string; durationMs: numb
   contextos: { label: "Memory decay · 3 signals", cycle: "Vector · Lexical · Graph", durationMs: 5200 },
   codeguardian: { label: "Deterministic gate scan", cycle: "AST · Sandbox · SHA-256", durationMs: 5400 },
   athena: { label: "Goal → sourced curriculum", cycle: "Query · Retrieve · Cite", durationMs: 5000 },
-  "rag-engineering-playbook": { label: "9-stage retrieval rail", cycle: "01 Ingest → 09 Serve", durationMs: 5600 },
+  "rag-engineering-playbook": { label: "9-stage retrieval rail", cycle: "00 Intake → 08 Control", durationMs: 5600 },
   civicresolve: { label: "Hash-chained closure", cycle: "Report · Inspect · Seal", durationMs: 5200 },
   faultline: { label: "Dependency blast radius", cycle: "Origin · Propagate · Impact", durationMs: 4800 },
   clarity: { label: "Concept decoding lens", cycle: "Raw · Extract · Structure", durationMs: 5000 },
   tamil2braille: { label: "Bounded BRF stream", cycle: "Unicode → 6-dot cells", durationMs: 5400 },
+  verity: { label: "Version-checked commit", cycle: "Read-set → Commit → Seal", durationMs: 5200 },
 };
 
 function hexToRgba(color: string, alpha: number): string {
@@ -454,7 +455,7 @@ function drawPlaybook(ctx: CanvasRenderingContext2D, w: number, h: number, t: nu
     const active = dist < 0.45;
     const passed = i <= head;
 
-    if (active && (i === 3 || i === 6)) {
+    if (active && (i === 4 || i === 7)) {
       ctx.strokeStyle = hexToRgba(p.accent, 0.5 * (1 - dist * 1.8));
       ctx.lineWidth = 1.1;
       ctx.beginPath();
@@ -474,7 +475,7 @@ function drawPlaybook(ctx: CanvasRenderingContext2D, w: number, h: number, t: nu
       ctx.font = `500 ${hero ? 9.5 : 8}px ${p.mono}`;
       ctx.fillStyle = active ? p.accentBright : p.faint;
       ctx.textAlign = "center";
-      ctx.fillText(String(i + 1).padStart(2, "0"), x, y + (hero ? 22 : 16));
+      ctx.fillText(String(i).padStart(2, "0"), x, y + (hero ? 22 : 16));
     }
   }
 }
@@ -716,6 +717,99 @@ function drawTamil2Braille(ctx: CanvasRenderingContext2D, w: number, h: number, 
   ctx.fillText("BRF", winX, cy + 0.5);
 }
 
+function drawVerity(ctx: CanvasRenderingContext2D, w: number, h: number, t: number, p: Palette, hero: boolean) {
+  const labels = ["READ-SET", "COMMIT", "OUTBOX", "LEDGER"];
+  const bw = Math.min(hero ? 64 : 50, (w * 0.88 - 24) / 4);
+  const gap = (w * 0.88 - bw * 4) / 3;
+  const startX = w * 0.06;
+  const cy = h * (hero ? 0.4 : 0.44);
+  const bh = hero ? 30 : 24;
+
+  // Version-checked pipeline: read-set -> commit -> outbox -> ledger
+  for (let i = 0; i < 4; i++) {
+    const x = startX + i * (bw + gap);
+    const active = t >= i * 0.2;
+    const committing = t >= i * 0.2 && t < i * 0.2 + 0.16;
+    const lift = committing ? -2.5 * Math.sin(((t - i * 0.2) / 0.16) * Math.PI) : 0;
+
+    if (i > 0) {
+      const lx1 = x - gap;
+      const lx2 = x;
+      ctx.strokeStyle = hexToRgba(active ? p.accent : p.ink, active ? 0.85 : 0.18);
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(lx1, cy);
+      ctx.lineTo(lx2, cy);
+      ctx.stroke();
+
+      if (active) {
+        const u = (t * 1.6 + i * 0.25) % 1;
+        ctx.fillStyle = p.accentBright;
+        ctx.beginPath();
+        ctx.arc(lx1 + (lx2 - lx1) * u, cy, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    ctx.fillStyle = active ? hexToRgba(p.accent, 0.14) : p.canvas;
+    ctx.strokeStyle = active ? p.accent : p.lineStrong;
+    ctx.lineWidth = active ? 1.4 : 1;
+    roundRectPath(ctx, x, cy - bh / 2 + lift, bw, bh, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = active ? p.ink : p.muted;
+    ctx.font = `600 ${hero ? 8.5 : 7.5}px ${p.mono}`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(labels[i], x + bw / 2, cy + lift);
+  }
+
+  // Commit halo pulse on the second stage
+  const commitX = startX + (bw + gap) + bw / 2;
+  const pulse = 0.5 + 0.5 * Math.sin(t * Math.PI * 4);
+  ctx.strokeStyle = hexToRgba(p.accentBright, 0.25 + pulse * 0.3);
+  ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.arc(commitX, cy, (hero ? 23 : 17) + pulse * 3, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Append-only SHA-256 hash chain
+  const chainY = h * (hero ? 0.78 : 0.8);
+  const blocks = 5;
+  const chainW = w * 0.86;
+  const chainX = w * 0.07;
+  const blockW = (chainW - (blocks - 1) * 5) / blocks;
+  const blockH = hero ? 13 : 10;
+
+  ctx.strokeStyle = hexToRgba(p.ink, 0.16);
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(chainX, chainY);
+  ctx.lineTo(chainX + chainW, chainY);
+  ctx.stroke();
+
+  for (let i = 0; i < blocks; i++) {
+    const bx = chainX + i * (blockW + 5);
+    const sealed = t * 1.15 > i * 0.16;
+    const isNew = sealed && t * 1.15 < i * 0.16 + 0.12;
+    ctx.fillStyle = isNew ? hexToRgba(p.accent, 0.55) : sealed ? hexToRgba(p.accent, 0.28) : p.canvas;
+    ctx.strokeStyle = sealed ? p.accentBright : p.lineStrong;
+    ctx.lineWidth = 1;
+    roundRectPath(ctx, bx, chainY - blockH / 2, blockW, blockH, 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  if (hero) {
+    ctx.fillStyle = p.faint;
+    ctx.font = `500 8px ${p.mono}`;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText("SHA-256 HASH CHAIN · APPEND-ONLY", chainX, chainY - blockH / 2 - 8);
+  }
+}
+
 function drawFrame(
   ctx: CanvasRenderingContext2D,
   w: number,
@@ -755,6 +849,9 @@ function drawFrame(
       break;
     case "tamil2braille":
       drawTamil2Braille(ctx, w, h, t, p, hero);
+      break;
+    case "verity":
+      drawVerity(ctx, w, h, t, p, hero);
       break;
     default:
       drawContextOS(ctx, w, h, t, p, hero);

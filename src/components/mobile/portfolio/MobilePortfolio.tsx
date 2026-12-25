@@ -107,7 +107,7 @@ export function MobilePortfolio({
                 />
                 <MobileRollLink
                   href="/projects"
-                  label="Browse all 8"
+                  label="Browse all 9"
                   transitionTypes={["nav-forward"]}
                   trailing={<ArrowRightIcon className="size-3.5" />}
                 />

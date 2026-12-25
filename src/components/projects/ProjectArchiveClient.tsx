@@ -24,7 +24,7 @@ const FILTERS: ReadonlyArray<{
   {
     value: "all",
     label: "All",
-    description: "All eight documented systems and builds.",
+    description: "All nine documented systems and builds.",
   },
   {
     value: "Flagship system",
@@ -39,7 +39,8 @@ const FILTERS: ReadonlyArray<{
   {
     value: "Engineering build",
     label: "Builds",
-    description: "Focused civic, SRE, local-first, and accessibility systems.",
+    description:
+      "Focused civic, SRE, local-first, accessibility, and agent-infrastructure systems.",
   },
 ] as const;
 

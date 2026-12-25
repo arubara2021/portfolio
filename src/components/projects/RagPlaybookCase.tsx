@@ -43,8 +43,9 @@ export function RagPlaybookCase() {
             ))}
           </dl>
           <p className="case-note">
-            Published target guardrails from the playbook. The serving plane holds
-            the latency and faithfulness targets; the control loop owns rollback time.
+            Published target guardrails from the playbook. Ingestion and serving own
+            the lookup, routing, retrieval, and claim-verification budgets; the
+            control loop owns rollback time and the golden-set release gate.
           </p>
         </div>
       </Reveal>

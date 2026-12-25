@@ -2,7 +2,7 @@
 
 Personal portfolio and engineering blog built with **Next.js 16**, **React 19**, **TypeScript**, **Tailwind CSS v4**, and **Motion**.
 
-The site showcases eight AI and software systems centered on one thesis: *model confidence is not evidence*. It pairs an editorial typography system with an adaptive desktop/mobile interface, custom GPU-accelerated SVG animations, a zero-loader choreographed entrance, and a pure optical Liquid Glass navigation dock.
+The site showcases nine AI and software systems centered on one thesis: *model confidence is not evidence*. It pairs an editorial typography system with an adaptive desktop/mobile interface, custom GPU-accelerated SVG animations, a zero-loader choreographed entrance, and a pure optical Liquid Glass navigation dock.
 
 ---
 
@@ -12,7 +12,7 @@ The site showcases eight AI and software systems centered on one thesis: *model 
 - **Interactive Hero Console (`MobileCinemaStage`)** — Live switchable visual stage (*Portrait*, *Memory*, *Verify*) with horizontal swipe switching on mobile, quiet native pill controls, and deterministic seed regeneration.
 - **Topographic Flow Contours** — Lightweight, GPU-composited SVG contour atmosphere (`CinematicAtmosphere`) with a zero-loader entrance and `prefers-reduced-motion` support.
 - **Pure Optical Liquid Glass Navigation** — Floating bottom dock (`LandingDock` / `MobileCommandPill`) using SVG `<LiquidGlassFilter>` refraction with low-blur transparent glass in both dark and light modes.
-- **Case Study Archive** — Eight documented projects with architecture diagrams, decision logs, verification flows, stack tags, and evidence summaries.
+- **Case Study Archive** — Nine documented projects with architecture diagrams, decision logs, verification flows, stack tags, and evidence summaries.
 - **Markdown Engineering Blog & Admin CMS** — GFM Markdown rendering with syntax highlighting (`react-markdown`, `remark-gfm`, `rehype-highlight`), backed by pluggable **Neon PostgreSQL** or local **file** storage, plus a session-protected `/admin` interface.
 - **Theme System** — Obsidian dark default and warm paper light mode anchored by copper accents, with CSS design tokens defined in `src/app/styles/tokens.css`.
 - **SEO & Metadata** — Dynamic `sitemap.ts`, `robots.ts`, Open Graph assets, and custom `icon.svg`.
@@ -31,6 +31,7 @@ The site showcases eight AI and software systems centered on one thesis: *model 
 | 06 | **Faultline** | Reliability systems | SRE dependency mapping platform using Aurora PostgreSQL Serverless v2, RDS Proxy, BFS revenue blast-radius traversal, and AWS Bedrock root-cause summaries. | [GitHub](https://github.com/arubara2021/Faultline) |
 | 07 | **Clarity** | Local-first tools | In-browser concept decoder built with PDF.js, IndexedDB (Dexie), SSRF-guarded URL extraction, React Flow, and Dagre. | [GitHub](https://github.com/arubara2021/clarity-concept-decoder) |
 | 08 | **tamil2braille** | Accessibility systems | Bounded-memory Tamil Unicode to embosser-ready BRF streaming converter via Liblouis C and FastAPI (16.02 s, `< 200 MB` peak RAM on a 10,536-page PDF). | [GitHub](https://github.com/arubara2021/tamil2braille) |
+| 09 | **Verity** | Agent infrastructure | Rust transactional consistency runtime and governed MCP gateway: optimistic multi-key commits, a transactional outbox, OAuth 2.1, and an append-only SHA-256 hash-chained decision ledger. | [GitHub](https://github.com/arubara2021/verity) |
 
 ---
 
@@ -77,7 +78,7 @@ The site showcases eight AI and software systems centered on one thesis: *model 
 │   ├── content/
 │   │   ├── landing.ts      # Landing page copy and selected work mapping
 │   │   ├── site.ts         # Site metadata, nav items, socials, and focus areas
-│   │   └── work.ts         # Full case study data for all 8 systems
+│   │   └── work.ts         # Full case study data for all 9 systems
 │   └── lib/
 │       ├── auth.ts         # Admin session authentication helpers
 │       ├── blog/           # Pluggable file / Neon PostgreSQL blog storage

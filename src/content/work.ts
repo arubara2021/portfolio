@@ -244,56 +244,60 @@ export const workProjects: WorkProject[] = [
     name: "RAG Engineering Playbook",
     category: "Reference architecture",
     kind: "Reference architecture",
-    summary: "A production blueprint for retrieval, serving, and control.",
-    tagline: "High-Scale Production RAG Playbook",
+    summary:
+      "A production blueprint for retrieval, serving, and closed-loop control.",
+    tagline: "High-Scale Production RAG Architecture",
     intro:
-      "A nine-stage reference architecture for retrieval systems that need to be fast, faithful, observable, and reversible under load. The playbook separates ingestion, serving, and control so each failure mode has an explicit owner.",
+      "A nine-stage reference architecture for retrieval systems engineered from a baseline of five 40-page PDFs to scale to a million concurrent tenants. The playbook separates offline ingestion, online serving, and closed-loop control so each failure mode has an explicit owner.",
     problem:
-      "At scale, retrieval failures are rarely one problem. They are parsing mistakes, stale indexes, cache collisions, unverified claims, and releases that cannot be rolled back quickly. A useful architecture has to make each of those failure modes attributable and reversible.",
+      "Naive RAG degrades silently. Flattened layouts corrupt reading order, unchecked noise and hidden instructions poison embeddings, isolated chunk embeddings drop coreference, single-mode search misses exact identifiers or paraphrases, and an attached citation does not prove entailment. At scale, each failure needs a stage that owns it and a release process that can attribute and roll it back.",
     approach: [
       {
         title: "Ingestion is a reversible record",
-        body: "Modality-aware parsing, reversible noise and injection cleaning, parent-child and late chunking, Matryoshka truncation, 1-bit quantization, and synchronized BM25/SPLADE and dense shards.",
+        body: "Intake validation and selective parsing preserve layout and provenance. Cleaning removes noise and injections with reversible offset deltas, intent-driven parent–child chunking pairs ~300-token children with ~1,500-token parents, late chunking keeps document context, and Matryoshka, 1-bit quantization, and tenant-tiered HNSW/IVF-PQ/DiskANN shards sit beside synchronized BM25 and SPLADE indexes.",
       },
       {
-        title: "Serving is a verification surface",
-        body: "A tenant-scoped semantic cache, adaptive routing, hybrid retrieval with reciprocal rank fusion, cross-encoder reranking, and claim-level NLI verification.",
+        title: "Serving gates and routes first",
+        body: "A tenant- and version-scoped semantic cache answers below five milliseconds P50. The gate bounds rewriting and decomposition to at most four sub-queries, routes by complexity tier, runs tenant-filtered dense and sparse searches in parallel, fuses candidates with query-aware RRF, reranks the top 30–50 with a cross-encoder and MMR, then hydrates parent context and intact tables.",
       },
       {
-        title: "Control is part of the product",
-        body: "Stage attribution, counterfactual replay, signed rollouts, automated canary rollback, and golden-set recall gates keep releases bounded.",
+        title: "Verification is claim-level",
+        body: "Generation evaluates context sufficiency first and escalates along a bounded ladder from retrieval to full-document read to an extra hop. Atomic claims are checked against cited spans with NLI, untrusted context stays isolated from system instructions, and token budgets and model tiers are enforced per request and per tenant.",
+      },
+      {
+        title: "Control closes the loop",
+        body: "Failures are attributed to stages 01–07 and validated by counterfactual replay. Silent gates watch retrieval, context, and citation drift asynchronously. Immutable signed bundles ship index, model, and prompt versions together with automated rollback under sixty seconds, cache invalidation, and a stratified golden-set gate that fails a release on a recall drop above five percent.",
       },
     ],
     decisions: [
       {
-        title: "Retrieval is a hybrid system",
-        body: "Fuse lexical and dense retrieval with RRF, then rerank with a cross-encoder. No single retrieval mode is trusted on its own.",
+        title: "Parent–child hierarchical chunking",
+        body: "Retrieve with ~300-token child units, then synthesize from ~1,500-token parent payloads. Tables index summaries beside full payloads so structure and surrounding context survive retrieval.",
       },
       {
-        title: "Verify at the claim level",
-        body: "Treat claim-level NLI faithfulness and golden-set recall as release gates for answer quality, not as post-hoc dashboards.",
+        title: "Dual-channel hybrid retrieval",
+        body: "Run tenant-filtered dense and sparse channels in parallel and merge them with query-aware RRF before calibrated cross-encoder reranking. No single retrieval mode is trusted on its own.",
       },
       {
-        title: "Rollouts must be reversible",
-        body: "Pair signed rollouts with counterfactual replay, stage attribution, and automated canary rollback so a bad release has a bounded blast radius.",
+        title: "Late chunking via token-level span pooling",
+        body: "Embed long-context token hidden states before pooling spans into chunks, preserving cross-sentence coreference and context that isolated chunk embeddings lose.",
       },
     ],
     evidence: [
-      { value: "< 5 ms", label: "P50 semantic cache" },
-      { value: "> 98%", label: "NLI claim faithfulness" },
+      { value: "< 5 ms", label: "P50 semantic cache lookup" },
+      { value: "> 98%", label: "NLI claim faithfulness gate" },
       { value: "< 60 s", label: "Automated canary rollback" },
     ],
     evidenceLabel: "Published target guardrails",
     evidenceNote:
       "Targets published with the playbook. The stage-by-stage architecture below shows where each one is enforced.",
     stack: [
-      "BM25 / SPLADE",
-      "Dense retrieval",
-      "RRF",
-      "Cross-encoder reranking",
+      "Dense + BM25/SPLADE",
+      "RRF + cross-encoder",
+      "Matryoshka · 1-bit PQ",
       "NLI verification",
       "Semantic cache",
-      "Canary rollouts",
+      "Signed canary rollouts",
     ],
     links: [
       {
@@ -485,6 +489,75 @@ export const workProjects: WorkProject[] = [
       "Reported on a 23.69 MB / 10,536-page PDF: 16.02 seconds under 200 MB peak RAM, with 41 tests passing.",
     stack: ["Python 3.12", "FastAPI", "Liblouis", "PyMuPDF", "Docker"],
     links: [{ label: "GitHub", href: "https://github.com/arubara2021/tamil2braille" }],
+  },
+  {
+    slug: "verity",
+    index: "09",
+    name: "Verity",
+    category: "Agent infrastructure",
+    kind: "Engineering build",
+    summary:
+      "Transactional consistency and governed MCP for concurrent AI agents.",
+    tagline: "Transactional Consistency Runtime & MCP Gateway",
+    intro:
+      "Verity is a Rust runtime that lets concurrent AI agents coordinate on shared state without holding database locks. Agents read versioned records, propose writes and side effects, and commit only when every key in their read-set still matches its observed version — with v2 extending the same guarantees across upstream MCP tools.",
+    problem:
+      "Concurrent agents cannot safely share mutable state by prompting around it. Without optimistic concurrency, reserved side effects, and an auditable decision record, two agents can overwrite each other's work, fire an external action twice, or leave no evidence of why a write was allowed. Verity treats agent coordination as a transactional consistency problem rather than a prompt-engineering one.",
+    approach: [
+      {
+        title: "Version-checked commits on SQLite WAL",
+        body: "Agents open sessions, read versioned records, and propose writes against their read-set. A commit succeeds only when every observed key is unchanged; conflicts resolve through reject, bounded diff-based reconcile, or human escalation.",
+      },
+      {
+        title: "Effects behind a transactional outbox",
+        body: "External side effects are reserved with the proposal and stay hidden until commit. Lease-based workers deliver them with exponential backoff, dead-lettering, and pluggable adapters — including HMAC-signed webhooks and proxied upstream tools — under decision-bound idempotency keys.",
+      },
+      {
+        title: "MCP gateway with per-tool governance",
+        body: "Mode B fronts any stdio or Streamable HTTP MCP server, exposing tools as <upstream>__<tool> with read, effect/write, or passthrough policies. Governed calls strip control arguments, acquire optimistic locks on rendered resource keys, and route through the same propose → commit → outbox path.",
+      },
+      {
+        title: "Sealed, replayable decisions",
+        body: "Every decision outcome is appended to a SHA-256 hash-chained ledger and reconstructable through replay. Bearer auth (SHA-256 static keys or OAuth 2.1 JWTs with scopes) binds actions to principals, while coding and finance domain packs encode bounded conflict policy.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Keep the database local and the semantics strict",
+        body: "Bundled SQLite in WAL mode with BEGIN IMMEDIATE busy-retry and leases lets serve, worker, and CLI processes share one host safely without external infrastructure. PostgreSQL remains behind the Engine boundary for future multi-node scale-out.",
+      },
+      {
+        title: "Make side effects wait for proof of commit",
+        body: "A proposal can reserve an effect, but the outbox does not release it until the decision commits or is approved. Rejections, expiries, reconcile branches, and timeouts cancel reserved effects instead of firing them.",
+      },
+      {
+        title: "Bound every autonomous loop",
+        body: "Reconcile has a bounded retry count, outbox delivery has capped backoff and a dead-letter queue, and escalation SLA timeouts treat irreversible actions asymmetrically — they block rather than auto-proceed.",
+      },
+      {
+        title: "Govern tools at the gateway, not in prompts",
+        body: "MCP calls carry scope checks, session ownership, optimistic lock resource keys, and outbox delivery into one audited path. Passthrough stays available, but the governed path is the default for writes and effects.",
+      },
+    ],
+    evidence: [
+      {
+        value: "v2.0.0",
+        label: "current release with auth, MCP gateway, and hardened outbox",
+      },
+      {
+        value: "SHA-256",
+        label: "hash-chained decision ledger with full replay",
+      },
+      {
+        value: "stdio + HTTP",
+        label: "dual-era MCP over stdio and Streamable HTTP",
+      },
+    ],
+    evidenceLabel: "System facts",
+    evidenceNote:
+      "Implementation facts from the current Verity repository. The runtime ships with SQLite WAL, a CLI, and a single validated TOML configuration surface.",
+    stack: ["Rust", "SQLite WAL", "rmcp 3.16", "axum 0.8", "OAuth 2.1", "Docker"],
+    links: [{ label: "GitHub", href: "https://github.com/arubara2021/verity" }],
   },
 ];
 

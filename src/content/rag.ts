@@ -1,8 +1,8 @@
 export const ragPlaybook = {
-  title: "High-Scale Production RAG Playbook",
+  title: "High-Scale Production RAG Architecture",
   github: "https://github.com/arubara2021/rag-engineering-playbook",
   intro:
-    "A nine-stage reference architecture for retrieval systems that need to be fast, faithful, observable, and reversible under load.",
+    "A nine-stage reference architecture for retrieval systems engineered from a baseline of five 40-page PDFs to scale to a million concurrent tenants.",
   planes: [
     {
       id: "ingestion",
@@ -14,38 +14,38 @@ export const ragPlaybook = {
       stages: [
         {
           number: "00",
-          short: "Parse",
-          title: "Modality-aware parsing",
+          short: "Intake",
+          title: "Validation and modality routing",
           detail:
-            "Parse each input according to its modality instead of flattening everything into plain text.",
+            "Validate file types, MIME and content mismatches, size limits, and UTF-8 encoding before routing each accepted file to a modality-specific parser.",
         },
         {
           number: "01",
-          short: "Clean",
-          title: "Reversible noise & injection cleaning",
+          short: "Parsing",
+          title: "Selective parsing & layout reconstruction",
           detail:
-            "Remove noise and injection patterns while preserving a reversible record of what changed.",
+            "Classify document intent once per file, route pages selectively across text, OCR, layout, and multimodal parsers, and reconstruct reading order, heading trees, intact tables, and page plus bounding-box provenance.",
         },
         {
           number: "02",
-          short: "Chunk",
-          title: "Parent-child chunking",
+          short: "Cleaning",
+          title: "Reversible noise & injection cleaning",
           detail:
-            "Maintain document hierarchy through parent-child relationships rather than isolated fixed-size slices.",
+            "Detect cross-page repetition, low-entropy noise, near-duplicates, and hidden injections. Route only flagged blocks through deterministic, statistical, or LLM tiers while logging reversible removals with monotonic offset deltas.",
         },
         {
           number: "03",
-          short: "Embed",
-          title: "Late chunking",
+          short: "Chunking",
+          title: "Parent–child & late chunking",
           detail:
-            "Carry document-level context into the embedding step before chunk boundaries are finalized.",
+            "Apply intent-driven structural boundaries with a bounded semantic fallback. Pair ~300-token child retrieval units with ~1,500-token parent synthesis payloads, index table summaries beside full payloads, and apply late chunking over long-context token hidden states.",
         },
         {
           number: "04",
           short: "Index",
-          title: "Matryoshka, 1-bit & synchronized shards",
+          title: "Embedding & synchronized indexing",
           detail:
-            "Apply Matryoshka truncation and 1-bit quantization, with BM25/SPLADE and dense shards kept synchronized.",
+            "Use single-vector embeddings with a gated multi-vector path, Matryoshka truncation, 1-bit binary quantization in RAM, and NVMe rescoring across tenant-tiered HNSW, IVF-PQ, and DiskANN shards beside synchronized BM25 and SPLADE indexes.",
         },
       ],
     },
@@ -59,24 +59,24 @@ export const ragPlaybook = {
       stages: [
         {
           number: "05",
-          short: "Cache",
-          title: "Tenant-scoped semantic cache",
+          short: "Cache · Route",
+          title: "Cache, understand, and route",
           detail:
-            "A tenant-scoped semantic cache absorbs repeated work below the 5 ms P50 target.",
+            "Check a tenant- and version-scoped semantic cache with a sub-five-millisecond P50 lookup and fast-path bypass. Gate rewriting, expansion, and decomposition to at most four sub-queries, then route across complexity tiers with explicit misroute fallbacks.",
         },
         {
           number: "06",
-          short: "Route",
-          title: "Adaptive routing + hybrid retrieval",
+          short: "Hybrid Retrieval",
+          title: "Pushed-down dense + sparse retrieval",
           detail:
-            "Adaptive routing selects the retrieval path. Hybrid retrieval fuses results with RRF and cross-encoder reranking.",
+            "Execute tenant-filtered dense and sparse searches in parallel, merge with query-aware RRF, rerank the top 30–50 candidates with a calibrated cross-encoder and MMR diversity, and hydrate parent context and intact tables with provenance.",
         },
         {
           number: "07",
-          short: "Verify",
-          title: "Claim-level NLI verification",
+          short: "Generation",
+          title: "Grounded generation & NLI verification",
           detail:
-            "Each answer claim is checked against retrieved evidence with an NLI verifier, targeting above 98% claim faithfulness.",
+            "Evaluate context sufficiency and escalate along a bounded ladder from retrieval to full-document read to an extra hop. Verify atomic claims against cited spans with NLI, isolate untrusted context, and enforce per-request and per-tenant token budgets.",
         },
       ],
     },
@@ -93,34 +93,39 @@ export const ragPlaybook = {
           short: "Control",
           title: "Attribution, replay & signed rollouts",
           detail:
-            "Stage-level attribution and counterfactual replay support signed rollouts. Canary rollback and golden-set recall gates keep regressions contained.",
+            "Trace failures to stages 01–07 and validate them with counterfactual replay. Ship immutable signed bundles with rollback under sixty seconds and cache invalidation, watch drift through silent gates, and fail releases when golden-set recall drops above five percent.",
         },
       ],
     },
   ],
   guardrails: [
-    { value: "< 5 ms", label: "P50 semantic cache" },
-    { value: "> 98%", label: "NLI claim faithfulness" },
-    { value: "< 60 s", label: "Automated canary rollback" },
+    { value: "< 5 ms", label: "Semantic cache lookup · P50 target (P99 < 20 ms)" },
+    { value: "< 10 ms", label: "Gate & adaptive router · P50 target (P99 < 30 ms)" },
+    { value: "< 25 ms", label: "Hybrid scatter-gather · P50 target (P99 < 80 ms)" },
+    { value: "< 400 ms", label: "Fast-path time-to-first-token" },
+    { value: "< 80 ms", label: "Claim-level NLI verification per claim" },
+    { value: "< 60 s", label: "Automated canary rollback with cache invalidation" },
+    { value: "> 98%", label: "NLI claim faithfulness gate" },
+    { value: "> 5%", label: "Golden-set recall drop gate fails release" },
   ],
   adrs: [
     {
-      number: "ADR 01",
-      title: "Retrieval is a hybrid system",
+      number: "ADR-001",
+      title: "Why Parent–Child Hierarchical Chunking",
       decision:
-        "Fuse lexical and dense retrieval with RRF, then rerank with a cross-encoder. No single retrieval mode is trusted on its own.",
+        "Retrieve with ~300-token child units while hydrating ~1,500-token parent payloads for synthesis. Table summaries sit alongside full table payloads so structure and surrounding context survive retrieval.",
     },
     {
-      number: "ADR 02",
-      title: "Verify at the claim level",
+      number: "ADR-002",
+      title: "Why Dual-Channel Hybrid Retrieval",
       decision:
-        "Treat claim-level NLI faithfulness and golden-set recall as release gates for answer quality, not as post-hoc dashboards.",
+        "Run tenant-filtered dense and sparse searches in parallel, merge them with query-aware RRF, then rerank the top 30–50 candidates with a calibrated cross-encoder. Dense-only misses exact codes; sparse-only misses paraphrases.",
     },
     {
-      number: "ADR 03",
-      title: "Rollouts must be reversible",
+      number: "ADR-003",
+      title: "Why Late Chunking via Token-Level Span Pooling",
       decision:
-        "Pair signed rollouts with counterfactual replay, stage attribution, and automated canary rollback so a bad release has a bounded blast radius.",
+        "Embed long-context token hidden states before pooling spans into chunk representations, preserving cross-sentence coreference and surrounding context that isolated chunk embeddings lose.",
     },
   ],
 } as const;

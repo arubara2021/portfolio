@@ -91,6 +91,7 @@ export const landingContent = {
       "faultline",
       "clarity",
       "tamil2braille",
+      "verity",
     ].map((slug): LandingArchiveItem => {
       const project = getProject(slug);
       return {
@@ -103,7 +104,7 @@ export const landingContent = {
   closing: {
     portfolioLabel: "Explore the full portfolio",
     portfolioNote:
-      "Case studies, architecture diagrams, verification traces, and engineering decisions across eight systems.",
+      "Case studies, architecture diagrams, verification traces, and engineering decisions across nine systems.",
     contactNote:
       "For AI systems engineering roles and technical collaborations.",
     email: siteConfig.email,

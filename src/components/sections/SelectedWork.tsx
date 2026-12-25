@@ -39,7 +39,7 @@ export function SelectedWork() {
               className="text-link"
               transitionTypes={["nav-forward"]}
             >
-              <span>Browse all 8 systems</span>
+              <span>Browse all 9 systems</span>
               <ArrowRightIcon className="size-3.5" />
             </Link>
           </div>

@@ -72,7 +72,7 @@ const SHEET_ITEMS = [
   {
     href: "/projects",
     title: "Work Archive",
-    sub: "02 · Eight AI & Software Systems",
+    sub: "02 · Nine AI & Software Systems",
     Icon: WorkIcon,
   },
   {

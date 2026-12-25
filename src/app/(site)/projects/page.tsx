@@ -53,13 +53,13 @@ export default function ProjectsPage() {
                 </div>
                 <div className="page-hero-copy">
                   <p>
-                    Three flagship systems, a production RAG reference architecture, and a
-                    set of focused engineering builds. Each case study starts with the
+                    Three flagship systems, a production RAG reference architecture, and
+                    five focused engineering builds. Each case study starts with the
                     failure mode the system was designed to make visible.
                   </p>
                   <p className="page-hero-meta">
-                    08 projects <span aria-hidden="true">/</span> 03 flagship systems{" "}
-                    <span aria-hidden="true">/</span> 04 engineering builds
+                    09 projects <span aria-hidden="true">/</span> 03 flagship systems{" "}
+                    <span aria-hidden="true">/</span> 05 engineering builds
                   </p>
                 </div>
               </div>

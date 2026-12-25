@@ -9,6 +9,7 @@ const TELEMETRY_ITEMS: ReadonlyArray<{ label: string; value: string }> = [
   { label: "Faultline", value: "SRE Diagnostics" },
   { label: "Clarity", value: "Local-First Tools" },
   { label: "tamil2braille", value: "Deterministic Mapping" },
+  { label: "Verity", value: "Transactional Agent Runtime" },
 ];
 
 /**

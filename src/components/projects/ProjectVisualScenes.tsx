@@ -224,7 +224,7 @@ function AthenaScene() {
   );
 }
 
-/* 04 — RAG Engineering Playbook: 3-Tier Retrieval Waterfall */
+/* 04 — RAG Engineering Playbook: 3-Plane Retrieval Waterfall */
 function RagPlaybookScene() {
   return (
     <svg viewBox="0 0 440 220" className="pvs-svg" aria-hidden="true">
@@ -233,41 +233,42 @@ function RagPlaybookScene() {
       <rect x="160" y="24" width="120" height="172" rx="8" className="pvs-lane" />
       <rect x="302" y="24" width="118" height="172" rx="8" className="pvs-lane" />
 
-      <text x="79" y="44" textAnchor="middle" className="pvs-label">01 INGEST</text>
-      <text x="220" y="44" textAnchor="middle" className="pvs-label">02 SERVE</text>
-      <text x="361" y="44" textAnchor="middle" className="pvs-label">03 CONTROL</text>
+      <text x="79" y="44" textAnchor="middle" className="pvs-label">00–04 INGEST</text>
+      <text x="220" y="44" textAnchor="middle" className="pvs-label">05–07 SERVE</text>
+      <text x="361" y="44" textAnchor="middle" className="pvs-label">08 CONTROL</text>
 
-      {/* Ingest chunk quantization */}
-      {[0, 1, 2, 3].map((i) => (
+      {/* Ingest stages: 00 Intake -> 04 Indexing */}
+      {[0, 1, 2, 3, 4].map((i) => (
         <rect
           key={i}
           x="36"
-          y={62 + i * 28}
+          y={58 + i * 24}
           width="86"
-          height="16"
+          height="14"
           rx="3"
           className="pvs-waterfall-bar"
-          style={d(`${i * 0.16}s`, "2.2s")}
+          style={d(`${i * 0.14}s`, "2.2s")}
         />
       ))}
 
       {/* Serve funnel: BM25 + Dense -> RRF -> NLI */}
       <path d="M138 78 H172 L220 108" pathLength={100} className="pvs-packet" style={d("0s", "2.1s")} />
       <path d="M138 136 H172 L220 108" pathLength={100} className="pvs-packet" style={d("-0.8s", "2.1s")} />
-      <rect x="176" y="94" width="88" height="28" rx="6" className="pvs-core-rect" />
-      <text x="220" y="112" textAnchor="middle" className="pvs-label-accent">RRF + RERANK</text>
-      <rect x="182" y="142" width="76" height="22" rx="4" className="pvs-pill-rect" />
-      <text x="220" y="157" textAnchor="middle" className="pvs-mono-sm">NLI &gt; 98%</text>
+      <rect x="176" y="90" width="88" height="26" rx="6" className="pvs-core-rect" />
+      <text x="220" y="107" textAnchor="middle" className="pvs-label-accent">RRF + RERANK</text>
+      <rect x="182" y="128" width="76" height="20" rx="4" className="pvs-pill-rect" />
+      <text x="220" y="142" textAnchor="middle" className="pvs-mono-sm">NLI &gt; 98%</text>
+      <text x="220" y="166" textAnchor="middle" className="pvs-mono-xs">TTFT &lt; 400 ms</text>
 
       {/* Control canary wave & rollback meter */}
-      <path d="M280 108 H314" pathLength={100} className="pvs-packet" style={d("-0.5s", "1.9s")} />
+      <path d="M280 104 H314" pathLength={100} className="pvs-packet" style={d("-0.5s", "1.9s")} />
       <path
         d="M318 122 C332 82, 348 82, 360 112 C372 142, 388 120, 404 94"
         pathLength={100}
         className="pvs-wave-path"
       />
-      <text x="361" y="156" textAnchor="middle" className="pvs-mono-sm">&lt; 5 ms cache</text>
-      <text x="361" y="176" textAnchor="middle" className="pvs-mono-sm">&lt; 60 s rollback</text>
+      <text x="361" y="154" textAnchor="middle" className="pvs-mono-sm">&lt; 60 s rollback</text>
+      <text x="361" y="174" textAnchor="middle" className="pvs-mono-sm">recall gate &gt; 5%</text>
     </svg>
   );
 }
@@ -496,6 +497,105 @@ function Tamil2BrailleScene() {
   );
 }
 
+/* 09 — Verity: Version-Checked Commit -> Outbox -> SHA-256 Ledger */
+function VerityScene() {
+  const ledger = [
+    { id: "#01", hash: "a3f9" },
+    { id: "#02", hash: "c71b" },
+    { id: "#03", hash: "9e04" },
+    { id: "#04", hash: "5d2a" },
+    { id: "#05", hash: "f86c" },
+  ];
+
+  return (
+    <svg viewBox="0 0 440 220" className="pvs-svg" aria-hidden="true">
+      {/* Agent row */}
+      <text x="24" y="40" className="pvs-label">AGENTS</text>
+      {[
+        { x: 34, y: 64, label: "A1" },
+        { x: 34, y: 92, label: "A2" },
+        { x: 34, y: 120, label: "A3" },
+      ].map((a, i) => (
+        <g key={a.label}>
+          <circle cx={a.x} cy={a.y} r="7" className={i === 1 ? "pvs-dot-accent" : "pvs-node"} />
+          {i === 1 ? (
+            <circle cx={a.x} cy={a.y} r="12" className="pvs-ring-pulse" style={d("0s", "2.8s")} />
+          ) : null}
+          <text x={a.x + 13} y={a.y + 3} className="pvs-mono-xs">{a.label}</text>
+          <path d={`M41 ${a.y} H104`} className="pvs-line-dim" />
+          <path
+            d={`M41 ${a.y} H104`}
+            pathLength={100}
+            className="pvs-packet"
+            style={d(`${-i * 0.7}s`, "2.4s")}
+          />
+        </g>
+      ))}
+
+      {/* Read-set version check */}
+      <rect x="104" y="44" width="110" height="88" rx="8" className="pvs-core-rect" />
+      <text x="114" y="61" className="pvs-label-accent">READ-SET</text>
+      <text x="114" y="80" className="pvs-mono-xs">user:42   v=7</text>
+      <text x="114" y="96" className="pvs-mono-xs">order:9   v=3</text>
+      <text x="114" y="112" className="pvs-mono-xs">lock:acct v=1</text>
+      <text x="159" y="148" textAnchor="middle" className="pvs-mono-xs">
+        mismatch → reject / reconcile
+      </text>
+
+      {/* Commit only when every observed key is unchanged */}
+      <path d="M214 88 H230" pathLength={100} className="pvs-packet" style={d("-0.2s", "1.8s")} />
+      <circle cx="258" cy="88" r="33" className="pvs-ring-pulse" style={d("0s", "3s")} />
+      <circle cx="258" cy="88" r="25" className="pvs-core" />
+      <text x="258" y="92" textAnchor="middle" className="pvs-label-accent">COMMIT</text>
+      <text x="258" y="132" textAnchor="middle" className="pvs-mono-xs">
+        all versions match
+      </text>
+
+      {/* Transactional outbox */}
+      <path d="M283 88 H310" pathLength={100} className="pvs-packet" style={d("-0.8s", "1.9s")} />
+      <rect x="310" y="44" width="110" height="88" rx="8" className="pvs-dashed-frame" />
+      <text x="365" y="61" textAnchor="middle" className="pvs-label-accent">OUTBOX</text>
+      {[
+        { y: 82, label: "webhook · hmac" },
+        { y: 98, label: "mcp · <up>__<tool>" },
+        { y: 114, label: "log · noop" },
+      ].map((row, i) => (
+        <g key={row.label}>
+          <circle
+            cx="320"
+            cy={row.y - 3}
+            r="2.4"
+            className="pvs-dot-accent"
+            style={d(`${i * 0.2}s`, "2.4s")}
+          />
+          <text x="328" y={row.y} className="pvs-mono-xs">{row.label}</text>
+        </g>
+      ))}
+      <text x="365" y="148" textAnchor="middle" className="pvs-mono-xs">
+        lease · retry · DLQ
+      </text>
+
+      {/* Append-only SHA-256 hash chain */}
+      <text x="24" y="170" className="pvs-label">SHA-256 LEDGER · APPEND-ONLY</text>
+      <path d="M24 194 H410" pathLength={100} className="pvs-packet-soft" style={d("0s", "3s")} />
+      {ledger.map((block, i) => (
+        <g key={block.id} transform={`translate(${24 + i * 79}, 178)`}>
+          <rect width="66" height="30" rx="4" className="pvs-chain-card" />
+          <text x="8" y="13" className="pvs-mono-xs">{block.id}</text>
+          <text x="8" y="24" className="pvs-mono-xs">{block.hash}</text>
+          <circle
+            cx="56"
+            cy="9"
+            r="2.4"
+            className="pvs-dot-accent"
+            style={d(`${i * 0.18}s`, "2.4s")}
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 export function ProjectVisualScene({ slug }: SceneProps) {
   switch (slug) {
     case "contextos":
@@ -514,6 +614,8 @@ export function ProjectVisualScene({ slug }: SceneProps) {
       return <ClarityScene />;
     case "tamil2braille":
       return <Tamil2BrailleScene />;
+    case "verity":
+      return <VerityScene />;
     default:
       return <ContextOsScene />;
   }

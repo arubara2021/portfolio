@@ -13,6 +13,8 @@ const ROUTES = [
   "/projects",
   "/projects/contextos",
   "/projects/codeguardian",
+  "/projects/verity",
+  "/projects/rag-engineering-playbook",
   "/blog",
   "/about",
 ];

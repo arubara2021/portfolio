@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Instrument_Serif, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import Script from "next/script";
 import { siteConfig } from "@/content/site";
+import { workProjects } from "@/content/work";
 import { ThemeProvider } from "@/components/site/ThemeProvider";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { CinematicAperture } from "@/components/motion/CinematicAperture";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -61,6 +63,22 @@ const themeScript = `
   try {
     if (/\b(Instagram|FBAN|FBAV)\b/i.test(navigator.userAgent || "")) {
       document.documentElement.classList.add("is-inapp");
+    }
+  } catch (error) {}
+  try {
+    var seenAperture = false;
+    try {
+      seenAperture = Boolean(window.sessionStorage.getItem("arun-aperture-seen"));
+    } catch (error) {}
+    var reduceMotion = false;
+    try {
+      reduceMotion = Boolean(
+        window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      );
+    } catch (error) {}
+    if (isAdmin || seenAperture || reduceMotion) {
+      document.documentElement.setAttribute("data-aperture", "skip");
     }
   } catch (error) {}
 })();
@@ -147,6 +165,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <noscript>
           <style>{`[data-reveal],[data-hero]{opacity:1!important;transform:none!important;animation:none!important}`}</style>
         </noscript>
+        <CinematicAperture index={String(workProjects.length).padStart(2, "0")} />
         <ThemeProvider>
           <MotionProvider>{children}</MotionProvider>
         </ThemeProvider>
